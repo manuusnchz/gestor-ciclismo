@@ -5,7 +5,7 @@
 ### Criterios
 
 1. **No escribir en el directorio del código**: al ejecutar los tests que la usan no puede crear ni modificar ficheros dentro del repositorio, o tiene que dejar configurar dónde lo hace, porque más adelante los tests se ejecutarán en un contenedor en el que no se puede escribir ahí. La que no lo cumpla queda fuera.
-2. **Tiempo de ejecución**: cuánto tarda de media en ejecutarse el mismo test escrito con cada una, medido con hyperfine.
+2. **Tiempo de `go test`**: cuánto tarda de media `go test -count=1` con el mismo test escrito con cada una, medido con hyperfine. Incluye compilar y enlazar el binario del test con la biblioteca, además de ejecutarlo, porque es lo que se lanza cada vez con `make test`.
 
 ### Opciones
 
