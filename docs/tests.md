@@ -40,7 +40,7 @@ Todas cumplen el primer criterio. En el segundo, no usar ninguna biblioteca tard
 ### Criterios
 
 1. **No escribir en el directorio del código**: igual que en las aserciones, al ejecutar los tests no puede crear ni modificar ficheros dentro del repositorio, o tiene que dejar configurar dónde lo hace. El que no lo cumpla queda fuera.
-2. **Tiempo de ejecución**: cuánto tarda de media en ejecutarse el mismo test escrito con cada uno, medido con hyperfine.
+2. **Tiempo de `go test`**: igual que en las aserciones, cuánto tarda de media `go test -count=1` con el mismo test escrito con cada uno, medido con hyperfine. Incluye compilar y enlazar el binario del test con el framework, además de ejecutarlo, porque es lo que se lanza cada vez con `make test`.
 
 ### Opciones
 
@@ -71,7 +71,7 @@ Todos cumplen el primer criterio y ninguno tarda menos que `testing`, que ya vie
 ### Criterios
 
 1. **No escribir en el directorio del código**: al lanzar los tests no puede crear ni modificar ficheros dentro del repositorio, o tiene que dejar configurar dónde lo hace. La que no lo cumpla queda fuera.
-2. **Tiempo de ejecución**: cuánto tarda de media en lanzar los tests, medido con hyperfine.
+2. **Tiempo de lanzar los tests**: cuánto tarda de media cada herramienta en lanzar el mismo test, medido con hyperfine. Incluye compilar y enlazar el binario del test, además de ejecutarlo, porque es lo que se lanza cada vez con `make test`.
 
 ### Opciones
 
