@@ -64,7 +64,7 @@ Sin permisos de escritura pasan todos.
 
 ### Decisión final
 
-Todos cumplen el primer criterio y ninguno tarda menos que `testing`, que ya viene con Go, así que usaré `testing`.
+Todos cumplen el primer criterio. En el segundo, gherkingen, goblin, biff, axiom y fixenv tardan lo mismo que `testing` y el resto tarda más, así que ninguno de los dos criterios deja fuera a esos cinco y cualquiera de los seis sería válido. Usaré `testing`, porque los otros cinco no mejoran ninguno de los dos criterios y para conseguir lo mismo habría que añadir al módulo código de fuera.
 
 ## Herramienta CLI para ejecutar los tests
 
