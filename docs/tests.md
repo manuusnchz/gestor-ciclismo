@@ -75,17 +75,15 @@ Todos cumplen el primer criterio. En el segundo, gherkingen, goblin, biff, axiom
 
 ### Opciones
 
-Go ya trae una orden que ejecuta los tests, `go test`. En la misma sección de awesome-go aparecen además dos frameworks que traen su propia orden para ejecutar los tests. Las opciones son:
+Go ya trae una orden que ejecuta los tests, `go test`. En la misma sección de awesome-go aparece además ginkgo, que trae su propia orden para ejecutar los tests. GoConvey también trae una, `goconvey`, pero lo que hace es arrancar un servidor que enseña los resultados en el navegador, no lanzar los tests, así que no es lo que busco. Las opciones son:
 
 - `go test` (https://pkg.go.dev/cmd/go#hdr-Test_packages), que viene con Go.
-- `ginkgo`, la orden de ginkgo (https://github.com/onsi/ginkgo), y `goconvey`, la de GoConvey (https://github.com/smartystreets/goconvey), que ejecutan los tests desde la terminal o, en el caso de GoConvey, desde el navegador.
+- `ginkgo`, la orden de ginkgo (https://github.com/onsi/ginkgo), que ejecuta los tests desde la terminal.
 
 ### Pruebas
 
 `go test` pasa los tests sin permisos de escritura. `ginkgo` falla: compila el binario de los tests (`cli.test`) dentro del directorio del paquete. No tiene ninguna opción para cambiar dónde lo hace, así que lo descarto.
 
-`goconvey` también pasa los tests sin permisos de escritura, pero no cumple el segundo criterio. Arranca un servidor que enseña los resultados en el navegador y no termina hasta que lo paro, así que no se puede lanzar desde `make test` ni medir cuánto tarda. Por eso lo descarto.
-
 ### Decisión final
 
-`ginkgo` queda fuera por el primer criterio y `goconvey` por el segundo, así que usaré `go test`.
+`ginkgo` queda fuera por el primer criterio, así que usaré `go test`.
