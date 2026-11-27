@@ -16,7 +16,12 @@ func (c Carrera) Historico(corredor Nombre, temporadaEnCurso int) map[int]Result
 			continue
 		}
 
-		historico[temporada] = edicion.Resultados[corredor]
+		resultado, participo := edicion.Resultados[corredor]
+		if !participo {
+			resultado = ResultadoNoParticipo()
+		}
+
+		historico[temporada] = resultado
 	}
 
 	return historico
