@@ -22,9 +22,17 @@ func NuevoNombre(nombre string, apellidos string) (Nombre, error) {
 	}, nil
 }
 
+var sinTildes = strings.NewReplacer("Á", "A", "É", "E", "Í", "I", "Ó", "O", "Ú", "U", "Ü", "U")
+
 func NombreDelRanking(texto string) (Nombre, error) {
 	sinParentesis, _, _ := strings.Cut(texto, "(")
 	apellidos, nombre, _ := strings.Cut(sinParentesis, ",")
 
-	return NuevoNombre(strings.TrimSpace(nombre), strings.TrimSpace(apellidos))
+	return NuevoNombre(normalizar(nombre), normalizar(apellidos))
+}
+
+func normalizar(texto string) string {
+	sinEspaciosRepetidos := strings.Join(strings.Fields(texto), " ")
+
+	return sinTildes.Replace(strings.ToUpper(sinEspaciosRepetidos))
 }
