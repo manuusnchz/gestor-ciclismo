@@ -58,13 +58,12 @@ Los pruebo igual que las aserciones, pero esta vez con `--runs 30` desde el prin
 Sin permisos de escritura pasan todos.
 
 ![Medida de los test runners o frameworks](../imgs/frameworks1.png)
-![Resumen de los test runners o frameworks](../imgs/frameworks2.png)
 
-`testing` tarda 243,1 ms ± 19,2 ms. gherkingen, goblin, biff, axiom y fixenv tardan entre 240,4 ms y 254,7 ms, que con la σ es lo mismo que `testing`. gherkingen da lo mismo que `testing` porque lo único que hace es generar el test desde el fichero `.feature`, y ese test usa `testing`. gosuite, GoConvey, Testo y gocheck tardan entre 271 ms y 288 ms. Los más lentos son gogiven, godog, la suite de Testify, ginkgo y testcase, entre 314 ms y 724 ms.
+`testing` es el más rápido, con 234,1 ms ± 16,5 ms. axiom, biff, gherkingen, goblin, GoConvey y fixenv tardan entre 248,0 ms y 265,1 ms, que con la σ es lo mismo que `testing`. gherkingen da lo mismo que `testing` porque lo único que hace es generar el test desde el fichero `.feature`, y ese test usa `testing`. gosuite, Testo y gocheck tardan entre 268 ms y 286 ms. Los más lentos son gogiven, godog, la suite de Testify, ginkgo y testcase, entre 310 ms y 695 ms.
 
 ### Decisión final
 
-Todos cumplen el primer criterio. En el segundo, gherkingen, goblin, biff, axiom y fixenv tardan lo mismo que `testing` y el resto tarda más, así que ninguno de los dos criterios deja fuera a esos cinco y cualquiera de los seis sería válido. Usaré `testing`, porque los otros cinco no mejoran ninguno de los dos criterios y para conseguir lo mismo habría que añadir al módulo código de fuera.
+Todos cumplen el primer criterio. En el segundo, axiom, biff, gherkingen, goblin, GoConvey y fixenv tardan lo mismo que `testing` y el resto tarda más, así que ninguno de los dos criterios deja fuera a esos seis y cualquiera de los siete sería válido. Usaré `testing`, porque los otros seis no mejoran ninguno de los dos criterios y para conseguir lo mismo habría que añadir al módulo código de fuera.
 
 ## Herramienta CLI para ejecutar los tests
 
