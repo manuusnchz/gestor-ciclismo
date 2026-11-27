@@ -22,12 +22,12 @@ Escribo con cada opción el mismo test del proyecto, que comprueba que `Resultad
 
 Para el primer criterio ejecuto los tests de cada opción sin permisos de escritura en el módulo (`chmod -R a-w`). Pasan todas, así que ninguna escribe en el directorio del código.
 
-Para el segundo mido `go test -count=1` de cada opción con `hyperfine -N --warmup 3`. Pongo `-count=1` para que Go no tire de la caché y ejecute el test cada vez. Uso la media ± σ.
+Para el segundo mido `go test -count=1` de cada opción con `hyperfine --warmup 3`. Pongo `-count=1` para que Go no tire de la caché y ejecute el test cada vez. Uso la media ± σ.
 
 ![Medida de las bibliotecas de aserciones](../imgs/aserciones1.png)
 ![Resumen de las bibliotecas de aserciones](../imgs/aserciones2.png)
 
-Las más lentas son tt, Testify, got y gomega, que tardan entre 405 ms y 443 ms. No usar ninguna biblioteca, should, trial, assert de go-playground, go-testpredicate, is, be y gocrest tardan entre 248 ms y 267 ms, pero cada una tiene una σ de entre 14 ms y 21 ms, así que no se puede decir cuál es la más rápida. Vuelvo a medir esas 8 con `--runs 30` y quedan todas entre 242,9 ms y 249,0 ms.
+Las más lentas son Testify, tt, got y gomega, que tardan entre 404 ms y 445 ms. No usar ninguna biblioteca, should, trial, assert de go-playground, go-testpredicate, is, be y gocrest tardan entre 253 ms y 263 ms, pero cada una tiene una σ de entre 14 ms y 36 ms, así que no se puede decir cuál es la más rápida. go-testdeep tarda 276 ms, pero con una σ de 46 ms, así que también podría estar con ellas. Vuelvo a medir esas 9 con `--runs 30`: las 8 primeras quedan todas entre 239,5 ms y 248,7 ms y go-testdeep tarda 287,0 ms, 1,20 ± 0,12 veces más, así que queda por detrás.
 
 ![Medida de las 8 más rápidas con 30 ejecuciones](../imgs/aserciones-empate.png)
 
