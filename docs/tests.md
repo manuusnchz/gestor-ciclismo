@@ -18,7 +18,7 @@ He buscado las opciones en la sección "Testing Frameworks" del repo awesome-go 
 
 ### Pruebas
 
-Escribo el mismo test, que comprueba una suma, con cada opción en un módulo aparte del repositorio. Hamcrest no lo pruebo porque es de antes de Go 1 y no compila con las versiones de ahora.
+Escribo con cada opción el mismo test del proyecto, que comprueba que `ResultadoParticipo` devuelve `ErrorPuntosNegativos` cuando los puntos son negativos. Cada opción va en un módulo aparte del repositorio con una copia del paquete `ranking`. Hamcrest no lo pruebo porque es de antes de Go 1 y no compila con las versiones de ahora.
 
 Para el primer criterio ejecuto los tests de cada opción sin permisos de escritura en el módulo (`chmod -R a-w`). Pasan todas, así que ninguna escribe en el directorio del código.
 
