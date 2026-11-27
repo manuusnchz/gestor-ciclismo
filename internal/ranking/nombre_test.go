@@ -42,6 +42,24 @@ func TestNombreDelRankingReconoceAlMismoCorredor(t *testing.T) {
 			otroTexto:     "GARCIA LOPEZ, PEDRO (SUB-23) (AND)",
 			mismoCorredor: false,
 		},
+		{
+			caso:          "con tildes",
+			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
+			otroTexto:     "GARCÍA LÓPEZ, JUAN (AND)",
+			mismoCorredor: true,
+		},
+		{
+			caso:          "en minúsculas",
+			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
+			otroTexto:     "Garcia Lopez, Juan (AND)",
+			mismoCorredor: true,
+		},
+		{
+			caso:          "con espacios repetidos",
+			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
+			otroTexto:     "GARCIA  LOPEZ, JUAN (AND)",
+			mismoCorredor: true,
+		},
 	}
 
 	for _, c := range casos {
