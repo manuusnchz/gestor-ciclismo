@@ -63,7 +63,7 @@ axiom, biff, gherkingen, goblin, GoConvey y fixenv tardan lo mismo que `testing`
 
 ### Criterios
 
-1. **No escribir en el directorio del código**: al lanzar los tests no puede crear ni modificar ficheros dentro del repositorio, o tiene que dejar configurar dónde lo hace. La que no lo cumpla queda fuera.
+1. **No escribir en el repositorio**: al lanzar los tests no puede crear ni modificar ficheros dentro del repositorio, o tiene que dejar configurar dónde lo hace. La que no lo cumpla queda fuera.
 2. **Tiempo de lanzar los tests**: cuánto tarda de media cada herramienta en lanzar el mismo test, medido con hyperfine. Incluye compilar y enlazar el binario del test, además de ejecutarlo, porque es lo que se lanza cada vez con `make test`.
 
 ### Opciones
