@@ -1,9 +1,10 @@
 package ranking
 
 import (
-	"fmt"
+	"errors"
 	"maps"
 	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -31,26 +32,25 @@ func resultadoParticipo(t *testing.T, puntos int) Resultado {
 	return resultado
 }
 
-func paginasDelRanking(t *testing.T, temporadas ...int) map[int]string {
+func paginaDelRanking(t *testing.T, fichero string) string {
 	t.Helper()
 
-	paginasPorTemporada := make(map[int]string)
-	for _, temporada := range temporadas {
-		fichero := fmt.Sprintf("testdata/ranking-%d.html", temporada)
+	ruta := filepath.Join("testdata", fichero)
 
-		contenido, err := os.ReadFile(fichero)
-		if err != nil {
-			t.Fatalf("os.ReadFile(%q) error: %v", fichero, err)
-		}
-
-		paginasPorTemporada[temporada] = string(contenido)
+	contenido, err := os.ReadFile(ruta)
+	if err != nil {
+		t.Fatalf("os.ReadFile(%q) error: %v", ruta, err)
 	}
 
-	return paginasPorTemporada
+	return string(contenido)
 }
 
 func TestHistoricoDelRanking(t *testing.T) {
-	paginasPorTemporada := paginasDelRanking(t, 2024, 2025, 2026)
+	paginasPorTemporada := map[int]string{
+		2024: paginaDelRanking(t, "ranking-2024.html"),
+		2025: paginaDelRanking(t, "ranking-2025.html"),
+		2026: paginaDelRanking(t, "ranking-2026.html"),
+	}
 
 	casos := []struct {
 		caso     string
@@ -101,5 +101,22 @@ func TestHistoricoDelRanking(t *testing.T) {
 				t.Errorf("Historico(%q, %d) = %v, want %v", c.corredor, temporadaEnCurso, got, c.want)
 			}
 		})
+	}
+}
+
+func TestNewCarreraRechazaPuntosNegativosDelRanking(t *testing.T) {
+	const prueba = "LA NOCTURNA 2025"
+	paginasPorTemporada := map[int]string{
+		2025: paginaDelRanking(t, "ranking-2025-puntos-negativos.html"),
+	}
+
+	_, err := NewCarrera(prueba, paginasPorTemporada)
+
+	var puntosNegativos ErrorPuntosNegativos
+	if !errors.As(err, &puntosNegativos) {
+		t.Fatalf("NewCarrera(%q) error = %v, want ErrorPuntosNegativos", prueba, err)
+	}
+	if want := -24; puntosNegativos.Valor != want {
+		t.Errorf("NewCarrera(%q) ErrorPuntosNegativos.Valor = %d, want %d", prueba, puntosNegativos.Valor, want)
 	}
 }
