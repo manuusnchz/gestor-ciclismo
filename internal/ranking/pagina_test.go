@@ -14,50 +14,50 @@ func TestNombreDelRankingReconoceAlMismoCorredor(t *testing.T) {
 	}{
 		{
 			caso:          "mismo texto en dos temporadas",
-			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
-			otroTexto:     "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
+			texto:         "GARCIA TOMAS, PEDRO (SUB-23) (MUR)",
+			otroTexto:     "GARCIA TOMAS, PEDRO (SUB-23) (MUR)",
 			mismoCorredor: true,
 		},
 		{
 			caso:          "cambia la comunidad",
-			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
-			otroTexto:     "GARCIA LOPEZ, JUAN (SUB-23) (MUR)",
+			texto:         "GONZALEZ ANTIVAR, JUAN JERONIMO (SUB-23) (CYL)",
+			otroTexto:     "GONZALEZ ANTIVAR, JUAN JERONIMO (SUB-23) (GAL)",
 			mismoCorredor: true,
 		},
 		{
 			caso:          "en una temporada no tiene comunidad",
-			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
-			otroTexto:     "GARCIA LOPEZ, JUAN (SUB-23)",
+			texto:         "FUENTES CAPORALI, ENZO (SUB-23) (CAT)",
+			otroTexto:     "FUENTES CAPORALI, ENZO (SUB-23)",
 			mismoCorredor: true,
 		},
 		{
 			caso:          "distintos apellidos",
-			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
-			otroTexto:     "GARCIA PEREZ, JUAN (SUB-23) (AND)",
+			texto:         "GARCIA TOMAS, PEDRO (SUB-23) (MUR)",
+			otroTexto:     "GARCIA MARCO, PEDRO (SUB-23) (MAD)",
 			mismoCorredor: false,
 		},
 		{
 			caso:          "distinto nombre",
-			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
-			otroTexto:     "GARCIA LOPEZ, PEDRO (SUB-23) (AND)",
+			texto:         "LOZANO NAVARRO, ADRIAN (SUB-23) (MUR)",
+			otroTexto:     "LOZANO NAVARRO, JUAN PEDRO (SUB-23) (MUR)",
 			mismoCorredor: false,
 		},
 		{
 			caso:          "con tildes",
-			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
-			otroTexto:     "GARCÍA LÓPEZ, JUAN (AND)",
+			texto:         "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
+			otroTexto:     "CAMBARERI, BERNARDO GASTÓN (SUB-23) (EUS)",
 			mismoCorredor: true,
 		},
 		{
 			caso:          "en minúsculas",
-			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
-			otroTexto:     "Garcia Lopez, Juan (AND)",
+			texto:         "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
+			otroTexto:     "Cambareri, Bernardo Gaston (SUB-23) (EUS)",
 			mismoCorredor: true,
 		},
 		{
 			caso:          "con espacios repetidos",
-			texto:         "GARCIA LOPEZ, JUAN (SUB-23) (AND)",
-			otroTexto:     "GARCIA  LOPEZ, JUAN (AND)",
+			texto:         "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
+			otroTexto:     "CAMBARERI, BERNARDO GASTON  (SUB-23) (GAL)",
 			mismoCorredor: true,
 		},
 	}
@@ -83,10 +83,10 @@ func TestNombreDelRankingReconoceAlMismoCorredor(t *testing.T) {
 
 func TestNombreDelRankingSinApellidosONombreDaError(t *testing.T) {
 	textos := []string{
-		"GARCIA LOPEZ (SUB-23) (AND)",
-		"GARCIA LOPEZ, (SUB-23) (AND)",
-		", JUAN (SUB-23) (AND)",
-		"(SUB-23) (AND)",
+		"ALMADA (SUB-23)",
+		"ALMADA, (SUB-23)",
+		", JONATHAN (SUB-23)",
+		"(SUB-23)",
 	}
 
 	for _, texto := range textos {
