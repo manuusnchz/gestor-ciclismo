@@ -4,8 +4,7 @@
 
 ### Criterios
 
-1. **No escribir en el directorio del código**: al ejecutar los tests que la usan no puede crear ni modificar ficheros dentro del repositorio, o tiene que dejar configurar dónde lo hace, porque más adelante los tests se ejecutarán en un contenedor en el que no se puede escribir ahí. La que no lo cumpla queda fuera.
-2. **Tiempo de `go test`**: cuánto tarda de media `go test -count=1` con el mismo test escrito con cada una, medido con hyperfine. Incluye compilar y enlazar el binario del test con la biblioteca, además de ejecutarlo, porque es lo que se lanza cada vez con `make test`.
+1. **Tiempo de `go test`**: cuánto tarda de media `go test -count=1` con el mismo test escrito con cada una, medido con hyperfine. Incluye compilar y enlazar el binario del test con la biblioteca, además de ejecutarlo, porque es lo que se lanza cada vez con `make test`.
 
 ### Opciones
 
@@ -20,9 +19,7 @@ He buscado las opciones en la sección "Testing Frameworks" del repo awesome-go 
 
 Escribo con cada opción el mismo test del proyecto, que comprueba que `ResultadoParticipo` devuelve `ErrorPuntosNegativos` cuando los puntos son negativos. Cada opción va en un módulo aparte del repositorio con una copia del paquete `ranking`. Hamcrest no lo pruebo porque es de antes de Go 1 y no compila con las versiones de ahora.
 
-Para el primer criterio ejecuto los tests de cada opción sin permisos de escritura en el módulo (`chmod -R a-w`). Pasan todas, así que ninguna escribe en el directorio del código.
-
-Para el segundo mido `go test -count=1` de cada opción con `hyperfine --warmup 3`. Pongo `-count=1` para que Go no tire de la caché y ejecute el test cada vez. Uso la media ± σ.
+Para el criterio mido `go test -count=1` de cada opción con `hyperfine --warmup 3`. Pongo `-count=1` para que Go no tire de la caché y ejecute el test cada vez. Uso la media ± σ.
 
 ![Medida de las bibliotecas de aserciones](../imgs/aserciones1.png)
 ![Resumen de las bibliotecas de aserciones](../imgs/aserciones2.png)
@@ -33,7 +30,7 @@ Las más lentas son Testify, tt, got y gomega, que tardan entre 404 ms y 445 ms.
 
 ### Decisión final
 
-Todas cumplen el primer criterio. En el segundo, no usar ninguna biblioteca tarda lo mismo que las más rápidas, así que añadir una no aporta nada. Por eso no uso biblioteca de aserciones.
+No usar ninguna biblioteca tarda lo mismo que las más rápidas, así que añadir una no aporta nada. Por eso no uso biblioteca de aserciones.
 
 ## Test runner o framework
 
