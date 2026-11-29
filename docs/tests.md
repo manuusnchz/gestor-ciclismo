@@ -17,7 +17,7 @@ He buscado las opciones en la sección "Testing Frameworks" del repo awesome-go 
 
 ### Pruebas
 
-Escribo con cada opción el mismo test del proyecto, que comprueba que `ResultadoParticipo` devuelve `ErrorPuntosNegativos` cuando los puntos son negativos. Cada opción va en un módulo aparte del repositorio con una copia del paquete `ranking`. Hamcrest no lo pruebo porque es de antes de Go 1 y no compila con las versiones de ahora.
+Escribo con cada opción el mismo test del proyecto, que comprueba que `ResultadoParticipo` devuelve `ErrorPuntosNegativos` cuando los puntos son negativos (el de `resultado_test.go` en fcf1223, antes de que la comprobación pasara a `pagina.go`). Cada opción va en un módulo aparte del repositorio con una copia del paquete `ranking`. Hamcrest no lo pruebo porque es de antes de Go 1 y no compila con las versiones de ahora.
 
 Para el criterio mido `go test -count=1` de cada opción con `hyperfine --warmup 3`. Pongo `-count=1` para que Go no tire de la caché y ejecute el test cada vez. Uso la media ± σ.
 
