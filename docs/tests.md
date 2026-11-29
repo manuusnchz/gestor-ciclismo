@@ -36,8 +36,7 @@ No usar ninguna biblioteca tarda lo mismo que las más rápidas, así que añadi
 
 ### Criterios
 
-1. **No escribir en el directorio del código**: igual que en las aserciones, al ejecutar los tests no puede crear ni modificar ficheros dentro del repositorio, o tiene que dejar configurar dónde lo hace. El que no lo cumpla queda fuera.
-2. **Tiempo de `go test`**: igual que en las aserciones, cuánto tarda de media `go test -count=1` con el mismo test escrito con cada uno, medido con hyperfine. Incluye compilar y enlazar el binario del test con el framework, además de ejecutarlo, porque es lo que se lanza cada vez con `make test`.
+1. **Tiempo de `go test`**: igual que en las aserciones, cuánto tarda de media `go test -count=1` con el mismo test escrito con cada uno, medido con hyperfine. Incluye compilar y enlazar el binario del test con el framework, además de ejecutarlo, porque es lo que se lanza cada vez con `make test`.
 
 ### Opciones
 
@@ -52,15 +51,13 @@ He buscado en la misma sección de awesome-go las que sirven para agrupar los te
 
 Los pruebo igual que las aserciones, pero esta vez con `--runs 30` desde el principio. gospecify no lo pruebo porque no compila: tiene dos paquetes distintos en el mismo directorio.
 
-Sin permisos de escritura pasan todos.
-
 ![Medida de los test runners o frameworks](../imgs/frameworks1.png)
 
 `testing` es el más rápido, con 234,1 ms ± 16,5 ms. axiom, biff, gherkingen, goblin, GoConvey y fixenv tardan entre 248,0 ms y 265,1 ms, que con la σ es lo mismo que `testing`. gherkingen da lo mismo que `testing` porque lo único que hace es generar el test desde el fichero `.feature`, y ese test usa `testing`. gosuite, Testo y gocheck tardan entre 268 ms y 286 ms. Los más lentos son gogiven, godog, la suite de Testify, ginkgo y testcase, entre 310 ms y 695 ms.
 
 ### Decisión final
 
-Todos cumplen el primer criterio. En el segundo, axiom, biff, gherkingen, goblin, GoConvey y fixenv tardan lo mismo que `testing` y el resto tarda más, así que ninguno de los dos criterios deja fuera a esos seis y cualquiera de los siete sería válido. Usaré `testing`, porque los otros seis no mejoran ninguno de los dos criterios y para conseguir lo mismo habría que añadir al módulo código de fuera.
+axiom, biff, gherkingen, goblin, GoConvey y fixenv tardan lo mismo que `testing` y el resto tarda más, así que cualquiera de los siete sería válido. Usaré `testing`, porque los otros seis no son más rápidos y para conseguir lo mismo habría que añadir al módulo código de fuera.
 
 ## Herramienta CLI para ejecutar los tests
 
