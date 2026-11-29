@@ -12,6 +12,7 @@ var (
 	filaDelRanking   = regexp.MustCompile(`(?s)<tr>(.*?)</tr>`)
 	nombreDeLaFila   = regexp.MustCompile(`(?s)<a class="font-size-18">(.*?)</a>`)
 	celdaDeUnaPrueba = regexp.MustCompile(`(?s)title="([^"]*)">(.*?)</p>`)
+	sinTildes        = strings.NewReplacer("Á", "A", "É", "E", "Í", "I", "Ó", "O", "Ú", "U", "Ü", "U")
 )
 
 type PuntosNoNumericosError struct {
@@ -36,7 +37,7 @@ func edicionDeLaPagina(prueba string, pagina string) (Edicion, error) {
 			continue
 		}
 
-		corredor, err := NombreDelRanking(html.UnescapeString(textoDelNombre[1]))
+		corredor, err := nombreDelRanking(html.UnescapeString(textoDelNombre[1]))
 		if err != nil {
 			return Edicion{}, err
 		}
@@ -50,6 +51,28 @@ func edicionDeLaPagina(prueba string, pagina string) (Edicion, error) {
 	}
 
 	return edicion, nil
+}
+
+func nombreDelRanking(texto string) (Nombre, error) {
+	sinParentesis, _, _ := strings.Cut(texto, "(")
+	apellidos, nombre, _ := strings.Cut(sinParentesis, ",")
+	nombre, apellidos = normalizar(nombre), normalizar(apellidos)
+
+	if nombre == "" {
+		return Nombre{}, ErrorNombreInvalido{Motivo: "falta el nombre"}
+	}
+
+	if apellidos == "" {
+		return Nombre{}, ErrorNombreInvalido{Motivo: "faltan los apellidos"}
+	}
+
+	return Nombre{nombre: nombre, apellidos: apellidos}, nil
+}
+
+func normalizar(texto string) string {
+	sinEspaciosRepetidos := strings.Join(strings.Fields(texto), " ")
+
+	return sinTildes.Replace(strings.ToUpper(sinEspaciosRepetidos))
 }
 
 func celdaDeLaPrueba(fila string, prueba string) (string, bool) {
@@ -73,5 +96,9 @@ func resultadoDeLaCelda(contenido string) (Resultado, error) {
 		return Resultado{}, PuntosNoNumericosError{Texto: texto}
 	}
 
-	return ResultadoParticipo(puntos)
+	if puntos < 0 {
+		return Resultado{}, ErrorPuntosNegativos{Valor: puntos}
+	}
+
+	return Resultado{participo: true, puntos: puntos}, nil
 }
