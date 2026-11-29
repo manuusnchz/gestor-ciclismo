@@ -55,26 +55,35 @@ func edicionDeLaPagina(prueba string, pagina string) (Edicion, error) {
 			continue
 		}
 
-		for _, celda := range celdaDeUnaPrueba.FindAllStringSubmatch(fila[1], -1) {
-			if strings.TrimSpace(html.UnescapeString(celda[1])) != prueba {
-				continue
-			}
-
-			corredor, err := NombreDelRanking(html.UnescapeString(textoDelNombre[1]))
-			if err != nil {
-				return Edicion{}, err
-			}
-
-			resultado, err := resultadoDeLaCelda(celda[2])
-			if err != nil {
-				return Edicion{}, err
-			}
-
-			edicion.Resultados[corredor] = resultado
+		contenido, estaLaPrueba := celdaDeLaPrueba(fila[1], prueba)
+		if !estaLaPrueba {
+			continue
 		}
+
+		corredor, err := NombreDelRanking(html.UnescapeString(textoDelNombre[1]))
+		if err != nil {
+			return Edicion{}, err
+		}
+
+		resultado, err := resultadoDeLaCelda(contenido)
+		if err != nil {
+			return Edicion{}, err
+		}
+
+		edicion.Resultados[corredor] = resultado
 	}
 
 	return edicion, nil
+}
+
+func celdaDeLaPrueba(fila string, prueba string) (string, bool) {
+	for _, celda := range celdaDeUnaPrueba.FindAllStringSubmatch(fila, -1) {
+		if strings.TrimSpace(html.UnescapeString(celda[1])) == prueba {
+			return celda[2], true
+		}
+	}
+
+	return "", false
 }
 
 func resultadoDeLaCelda(contenido string) (Resultado, error) {
