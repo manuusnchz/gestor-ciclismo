@@ -10,26 +10,15 @@ import (
 
 const temporadaEnCurso = 2026
 
-func nombreDelRanking(t *testing.T, texto string) Nombre {
+func corredorDelRanking(t *testing.T, texto string) Nombre {
 	t.Helper()
 
-	nombre, err := NombreDelRanking(texto)
+	corredor, err := nombreDelRanking(texto)
 	if err != nil {
-		t.Fatalf("NombreDelRanking(%q) error: %v", texto, err)
+		t.Fatalf("nombreDelRanking(%q) error: %v", texto, err)
 	}
 
-	return nombre
-}
-
-func resultadoParticipo(t *testing.T, puntos int) Resultado {
-	t.Helper()
-
-	resultado, err := ResultadoParticipo(puntos)
-	if err != nil {
-		t.Fatalf("ResultadoParticipo(%d) error: %v", puntos, err)
-	}
-
-	return resultado
+	return corredor
 }
 
 func paginaDelRanking(t *testing.T, fichero string) string {
@@ -64,8 +53,8 @@ func TestHistoricoDelRanking(t *testing.T) {
 			corredor: "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
 			want: map[int]Resultado{
 				2024: ResultadoNoParticipo(),
-				2025: resultadoParticipo(t, 45),
-				2026: resultadoParticipo(t, 0),
+				2025: Resultado{participo: true, puntos: 45},
+				2026: Resultado{participo: true, puntos: 0},
 			},
 		},
 		{
@@ -74,7 +63,7 @@ func TestHistoricoDelRanking(t *testing.T) {
 			corredor: "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
 			want: map[int]Resultado{
 				2024: ResultadoNoParticipo(),
-				2025: resultadoParticipo(t, 0),
+				2025: Resultado{participo: true, puntos: 0},
 			},
 		},
 		{
@@ -96,7 +85,7 @@ func TestHistoricoDelRanking(t *testing.T) {
 				t.Fatalf("NewCarrera(%q) error: %v", c.prueba, err)
 			}
 
-			got := carrera.Historico(nombreDelRanking(t, c.corredor), temporadaEnCurso)
+			got := carrera.Historico(corredorDelRanking(t, c.corredor), temporadaEnCurso)
 			if !maps.Equal(got, c.want) {
 				t.Errorf("Historico(%q, %d) = %v, want %v", c.corredor, temporadaEnCurso, got, c.want)
 			}
