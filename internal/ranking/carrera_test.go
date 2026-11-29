@@ -1,6 +1,11 @@
 package ranking
 
-import "testing"
+import (
+	"fmt"
+	"maps"
+	"os"
+	"testing"
+)
 
 const temporadaEnCurso = 2026
 
@@ -26,70 +31,75 @@ func resultadoParticipo(t *testing.T, puntos int) Resultado {
 	return resultado
 }
 
-func carreraDeEjemplo(t *testing.T, corredor Nombre) Carrera {
+func paginasDelRanking(t *testing.T, temporadas ...int) map[int]string {
 	t.Helper()
 
-	return Carrera{
-		Nombre: "Clásica de ejemplo",
-		Ediciones: map[int]Edicion{
-			2023: {Resultados: map[Nombre]Resultado{corredor: resultadoParticipo(t, 30)}},
-			2024: {Resultados: map[Nombre]Resultado{corredor: resultadoParticipo(t, 0)}},
-			2026: {Resultados: map[Nombre]Resultado{}},
+	paginasPorTemporada := make(map[int]string)
+	for _, temporada := range temporadas {
+		fichero := fmt.Sprintf("testdata/ranking-%d.html", temporada)
+
+		contenido, err := os.ReadFile(fichero)
+		if err != nil {
+			t.Fatalf("os.ReadFile(%q) error: %v", fichero, err)
+		}
+
+		paginasPorTemporada[temporada] = string(contenido)
+	}
+
+	return paginasPorTemporada
+}
+
+func TestHistoricoDelRanking(t *testing.T) {
+	paginasPorTemporada := paginasDelRanking(t, 2024, 2025, 2026)
+
+	casos := []struct {
+		caso     string
+		prueba   string
+		corredor string
+		want     map[int]Resultado
+	}{
+		{
+			caso:     "no la corre, puntúa y la corre sin puntuar, cambiando de comunidad",
+			prueba:   "TROFEO GUERRITA -MEMORIAL JUAN ROMERO Y DIEGO SANCHEZ-",
+			corredor: "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
+			want: map[int]Resultado{
+				2024: ResultadoNoParticipo(),
+				2025: resultadoParticipo(t, 45),
+				2026: resultadoParticipo(t, 0),
+			},
+		},
+		{
+			caso:     "temporada en la que no se corre la prueba",
+			prueba:   "PISSEI - MEMORIAL PASCUAL MOMPARLER",
+			corredor: "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
+			want: map[int]Resultado{
+				2024: ResultadoNoParticipo(),
+				2025: resultadoParticipo(t, 0),
+			},
+		},
+		{
+			caso:     "corredor que no está en la tabla",
+			prueba:   "TROFEO GUERRITA -MEMORIAL JUAN ROMERO Y DIEGO SANCHEZ-",
+			corredor: "RUBIROLA VILA, MARC (SUB-23) (CAT)",
+			want: map[int]Resultado{
+				2024: ResultadoNoParticipo(),
+				2025: ResultadoNoParticipo(),
+				2026: ResultadoNoParticipo(),
+			},
 		},
 	}
-}
 
-func TestHistoricoNoIncluyeEdicionesDeHaceTresTemporadas(t *testing.T) {
-	corredor := nombreDelRanking(t, "GARCIA LOPEZ, JUAN (SUB-23) (AND)")
-	carrera := carreraDeEjemplo(t, corredor)
+	for _, c := range casos {
+		t.Run(c.caso, func(t *testing.T) {
+			carrera, err := NewCarrera(c.prueba, paginasPorTemporada)
+			if err != nil {
+				t.Fatalf("NewCarrera(%q) error: %v", c.prueba, err)
+			}
 
-	historico := carrera.Historico(corredor, temporadaEnCurso)
-
-	if resultado, esta := historico[2023]; esta {
-		t.Errorf("Historico(%d)[2023] = %v, want sin la temporada 2023", temporadaEnCurso, resultado)
-	}
-}
-
-func TestHistoricoTemporadaSinEdicion(t *testing.T) {
-	corredor := nombreDelRanking(t, "GARCIA LOPEZ, JUAN (SUB-23) (AND)")
-	carrera := carreraDeEjemplo(t, corredor)
-
-	historico := carrera.Historico(corredor, temporadaEnCurso)
-
-	if resultado, esta := historico[2025]; esta {
-		t.Errorf("Historico(%d)[2025] = %v, want sin edición", temporadaEnCurso, resultado)
-	}
-}
-
-func TestHistoricoCorredorQueNoEstaEnLaTablaNoParticipo(t *testing.T) {
-	corredor := nombreDelRanking(t, "GARCIA LOPEZ, JUAN (SUB-23) (AND)")
-	carrera := carreraDeEjemplo(t, corredor)
-
-	historico := carrera.Historico(corredor, temporadaEnCurso)
-
-	resultado, esta := historico[temporadaEnCurso]
-	if !esta {
-		t.Fatalf("Historico(%d) sin la temporada %d, want con edición", temporadaEnCurso, temporadaEnCurso)
-	}
-	if resultado != ResultadoNoParticipo() {
-		t.Errorf("Historico(%d)[%d] = %v, want %v", temporadaEnCurso, temporadaEnCurso, resultado, ResultadoNoParticipo())
-	}
-}
-
-func TestHistoricoDistingueNoParticipoDeCeroPuntos(t *testing.T) {
-	corredor := nombreDelRanking(t, "GARCIA LOPEZ, JUAN (SUB-23) (AND)")
-	carrera := carreraDeEjemplo(t, corredor)
-
-	historico := carrera.Historico(corredor, temporadaEnCurso)
-
-	resultado, esta := historico[2024]
-	if !esta {
-		t.Fatalf("Historico(%d) sin la temporada 2024, want con edición", temporadaEnCurso)
-	}
-	if resultado == ResultadoNoParticipo() {
-		t.Errorf("Historico(%d)[2024] = %v, want participó con 0 puntos", temporadaEnCurso, resultado)
-	}
-	if want := resultadoParticipo(t, 0); resultado != want {
-		t.Errorf("Historico(%d)[2024] = %v, want %v", temporadaEnCurso, resultado, want)
+			got := carrera.Historico(nombreDelRanking(t, c.corredor), temporadaEnCurso)
+			if !maps.Equal(got, c.want) {
+				t.Errorf("Historico(%q, %d) = %v, want %v", c.corredor, temporadaEnCurso, got, c.want)
+			}
+		})
 	}
 }
