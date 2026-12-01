@@ -26,3 +26,15 @@ type CarreraSinNombreError struct{}
 func (e CarreraSinNombreError) Error() string {
 	return "la carrera no tiene nombre"
 }
+
+// ResultadosDistintosError indica que el ranking da dos resultados distintos a un corredor en la misma carrera y temporada.
+type ResultadosDistintosError struct {
+	Corredor  Nombre
+	Carrera   Carrera
+	Temporada int
+}
+
+func (e ResultadosDistintosError) Error() string {
+	return fmt.Sprintf("%s, %s tiene dos resultados distintos en %q en %d",
+		e.Corredor.apellidos, e.Corredor.nombre, e.Carrera.nombre, e.Temporada)
+}
