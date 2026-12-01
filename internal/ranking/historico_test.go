@@ -1,6 +1,7 @@
 package ranking
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -145,5 +146,21 @@ func TestSancionado(t *testing.T) {
 
 	if got := puntuaciones[i].puntos; got != 0 {
 		t.Errorf("puntos de %q = %d, want 0", corredor, got)
+	}
+}
+
+// TestPuntosNoNumericos comprueba que si una celda del ranking tiene algo que no es un número, el histórico no se construye y da PuntosNoNumericosError.
+func TestPuntosNoNumericos(t *testing.T) {
+	_, err := NewHistorico(map[int]string{
+		2025: paginaDelRanking(t, "ranking-2025-puntos-no-numericos.html"),
+	})
+
+	var puntosNoNumericos PuntosNoNumericosError
+	if !errors.As(err, &puntosNoNumericos) {
+		t.Fatalf("NewHistorico() error = %v, want PuntosNoNumericosError", err)
+	}
+
+	if want := "abc"; puntosNoNumericos.Texto != want {
+		t.Errorf("PuntosNoNumericosError.Texto = %q, want %q", puntosNoNumericos.Texto, want)
 	}
 }
