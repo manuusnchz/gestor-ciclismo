@@ -14,6 +14,23 @@ var (
 	sinTildes        = strings.NewReplacer("Á", "A", "É", "E", "Í", "I", "Ó", "O", "Ú", "U", "Ü", "U")
 )
 
+// filaDeCorredor es una fila del ranking: el corredor tal como aparece escrito y sus celdas, una por carrera.
+type filaDeCorredor struct {
+	corredor string
+	celdas   []celdaDeCarrera
+}
+
+// celdaDeCarrera es la celda de una carrera en una fila del ranking: el nombre de la carrera y lo que pone dentro.
+type celdaDeCarrera struct {
+	carrera   string
+	contenido string
+}
+
+// estaVacia indica si la celda está en blanco, es decir, si el corredor no corrió esa carrera.
+func (c celdaDeCarrera) estaVacia() bool {
+	return strings.TrimSpace(c.contenido) == ""
+}
+
 func edicionDeLaPagina(prueba string, pagina string) (Edicion, error) {
 	edicion := Edicion{Resultados: make(map[Nombre]Resultado)}
 
