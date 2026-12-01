@@ -46,3 +46,14 @@ func (h *Historico) anotarFila(temporada int, fila filaDeCorredor) error {
 
 	return nil
 }
+
+// corredorLlamado devuelve el corredor del histórico con ese nombre y, si todavía no estaba, lo añade.
+func (h *Historico) corredorLlamado(nombre Nombre) *Corredor {
+	corredor, yaEstaba := h.corredores[nombre]
+	if !yaEstaba {
+		corredor = &Corredor{nombre: nombre, resultados: make(map[participacion]Resultado)}
+		h.corredores[nombre] = corredor
+	}
+
+	return corredor
+}
