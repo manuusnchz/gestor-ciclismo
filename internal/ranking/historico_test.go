@@ -95,3 +95,19 @@ func TestPuntuacionesEnSumaLaTemporadaEnCursoYLasDosAnteriores(t *testing.T) {
 		})
 	}
 }
+
+// TestNoParticipa comprueba que un corredor que está en el ranking de las tres temporadas pero nunca ha corrido el Trofeo Guerrita no sale en las puntuaciones.
+func TestNoParticipa(t *testing.T) {
+	const corredor = "BRA CASANUEVA, TIRSO (SUB-23) (CAN)"
+
+	nombre, err := nombreDelRanking(corredor)
+	if err != nil {
+		t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
+	}
+
+	puntuaciones := puntuacionesDelTrofeoGuerrita(t)
+
+	if slices.ContainsFunc(puntuaciones, func(p Puntuacion) bool { return p.corredor == nombre }) {
+		t.Errorf("%q sale en las puntuaciones sin haber corrido la carrera", corredor)
+	}
+}
