@@ -57,3 +57,22 @@ func (h *Historico) corredorLlamado(nombre Nombre) *Corredor {
 
 	return corredor
 }
+
+// anotarCelda anota al corredor el resultado de una carrera del ranking, si la corrió.
+func anotarCelda(corredor *Corredor, temporada int, celda celdaDeCarrera) error {
+	if celda.estaVacia() {
+		return nil
+	}
+
+	carrera, err := NewCarrera(celda.carrera)
+	if err != nil {
+		return err
+	}
+
+	resultado, err := resultadoDeLaCelda(celda.contenido)
+	if err != nil {
+		return err
+	}
+
+	return corredor.anotar(carrera, temporada, resultado)
+}
