@@ -17,3 +17,14 @@ func NewHistorico(paginasPorTemporada map[int]string) (Historico, error) {
 
 	return historico, nil
 }
+
+// anotarPagina anota los resultados de todos los corredores que aparecen en la página de una temporada.
+func (h *Historico) anotarPagina(temporada int, pagina string) error {
+	for _, fila := range filasDeLaPagina(pagina) {
+		if err := h.anotarFila(temporada, fila); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
