@@ -1,5 +1,10 @@
 package ranking
 
+import (
+	"cmp"
+	"slices"
+)
+
 // Historico reúne a todos los corredores del ranking con sus resultados en todas las temporadas; es la única fuente de verdad de HU001.
 type Historico struct {
 	corredores map[Nombre]*Corredor
@@ -75,4 +80,35 @@ func anotarCelda(corredor *Corredor, temporada int, celda celdaDeCarrera) error 
 	}
 
 	return corredor.anotar(carrera, temporada, resultado)
+}
+
+// Puntuacion es lo que ha sumado un corredor en una carrera entre la temporada en curso y las dos anteriores.
+type Puntuacion struct {
+	corredor Nombre
+	puntos   int
+}
+
+// PuntuacionesEn devuelve los corredores que han corrido la carrera en la temporada en curso o en las dos anteriores, de más a menos puntos y, si empatan, por orden alfabético.
+func (h *Historico) PuntuacionesEn(carrera Carrera, temporadaEnCurso int) []Puntuacion {
+	var puntuaciones []Puntuacion
+
+	for nombre, corredor := range h.corredores {
+		puntos, laCorrio := corredor.puntosEn(carrera, temporadaEnCurso)
+		if laCorrio {
+			puntuaciones = append(puntuaciones, Puntuacion{corredor: nombre, puntos: puntos})
+		}
+	}
+
+	slices.SortFunc(puntuaciones, deMasAMenosPuntos)
+
+	return puntuaciones
+}
+
+// deMasAMenosPuntos ordena dos puntuaciones de más a menos puntos y, si empatan, por apellidos y nombre.
+func deMasAMenosPuntos(a, b Puntuacion) int {
+	return cmp.Or(
+		cmp.Compare(b.puntos, a.puntos),
+		cmp.Compare(a.corredor.apellidos, b.corredor.apellidos),
+		cmp.Compare(a.corredor.nombre, b.corredor.nombre),
+	)
 }
