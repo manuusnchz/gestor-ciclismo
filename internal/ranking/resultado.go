@@ -1,10 +1,6 @@
 package ranking
 
+// Resultado son los puntos que sacó un corredor en una carrera en la que participó.
 type Resultado struct {
-	participo bool
-	puntos    int
-}
-
-func ResultadoNoParticipo() Resultado {
-	return Resultado{}
+	puntos int
 }
