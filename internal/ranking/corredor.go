@@ -24,3 +24,22 @@ func (c *Corredor) anotar(carrera Carrera, temporada int, resultado Resultado) e
 
 	return nil
 }
+
+const temporadasAnteriores = 2
+
+// puntosEn devuelve lo que ha sumado el corredor en una carrera entre la temporada en curso y las dos anteriores, y si la ha corrido alguna vez en ellas.
+func (c *Corredor) puntosEn(carrera Carrera, temporadaEnCurso int) (int, bool) {
+	puntos, laCorrio := 0, false
+
+	for temporada := temporadaEnCurso - temporadasAnteriores; temporada <= temporadaEnCurso; temporada++ {
+		resultado, corrio := c.resultados[participacion{carrera: carrera, temporada: temporada}]
+		if !corrio {
+			continue
+		}
+
+		puntos += resultado.puntosQueSuma()
+		laCorrio = true
+	}
+
+	return puntos, laCorrio
+}
