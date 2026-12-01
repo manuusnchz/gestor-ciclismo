@@ -3,6 +3,7 @@ package ranking
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -59,5 +60,38 @@ func TestPuntuacionesEnOrdenaDeMasAMenosPuntosYLosEmpatesPorOrdenAlfabetico(t *t
 		if anterior.puntos == siguiente.puntos && anterior.corredor.apellidos > siguiente.corredor.apellidos {
 			t.Errorf("%v va antes que %v con los mismos puntos y sin seguir el orden alfabético", anterior, siguiente)
 		}
+	}
+}
+
+// TestPuntuacionesEnSumaLaTemporadaEnCursoYLasDosAnteriores comprueba con corredores reales del Trofeo Guerrita que la suma sigue las reglas de #31: la celda vacía no suma, un 0 resta 5 y un corredor que cambia de comunidad suma como uno solo.
+func TestPuntuacionesEnSumaLaTemporadaEnCursoYLasDosAnteriores(t *testing.T) {
+	puntuaciones := puntuacionesDelTrofeoGuerrita(t)
+
+	casos := []struct {
+		caso     string
+		corredor string
+		puntos   int
+	}{
+		{caso: "la celda vacía no suma", corredor: "CEPA SERVER, DANIEL (SUB-23) (VLC)", puntos: 240},
+		{caso: "un 0 resta 5", corredor: "DIAZ TOMAS, DARIO (SUB-23) (MUR)", puntos: 45},
+		{caso: "cambia de comunidad y suma como un solo corredor", corredor: "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)", puntos: 40},
+	}
+
+	for _, c := range casos {
+		t.Run(c.caso, func(t *testing.T) {
+			nombre, err := nombreDelRanking(c.corredor)
+			if err != nil {
+				t.Fatalf("nombreDelRanking(%q) error: %v", c.corredor, err)
+			}
+
+			i := slices.IndexFunc(puntuaciones, func(p Puntuacion) bool { return p.corredor == nombre })
+			if i == -1 {
+				t.Fatalf("%q no sale en las puntuaciones", c.corredor)
+			}
+
+			if got := puntuaciones[i].puntos; got != c.puntos {
+				t.Errorf("puntos de %q = %d, want %d", c.corredor, got, c.puntos)
+			}
+		})
 	}
 }
