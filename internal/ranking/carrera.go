@@ -1,45 +1,18 @@
 package ranking
 
-const temporadasAnterioresEnHistorico = 2
+import "strings"
 
+// Carrera es una carrera del ranking, identificada por su nombre exacto.
 type Carrera struct {
-	Nombre    string
-	Ediciones map[int]Edicion
+	nombre string
 }
 
-func NewCarrera(nombre string, paginasPorTemporada map[int]string) (Carrera, error) {
-	carrera := Carrera{Nombre: nombre, Ediciones: make(map[int]Edicion)}
-
-	for temporada, pagina := range paginasPorTemporada {
-		edicion, err := edicionDeLaPagina(nombre, pagina)
-		if err != nil {
-			return Carrera{}, err
-		}
-
-		if len(edicion.Resultados) > 0 {
-			carrera.Ediciones[temporada] = edicion
-		}
+// NewCarrera crea una carrera con el nombre tal como aparece en el ranking.
+func NewCarrera(nombre string) (Carrera, error) {
+	nombre = strings.TrimSpace(nombre)
+	if nombre == "" {
+		return Carrera{}, CarreraSinNombreError{}
 	}
 
-	return carrera, nil
-}
-
-func (c Carrera) Historico(corredor Nombre, temporadaEnCurso int) map[int]Resultado {
-	historico := make(map[int]Resultado)
-
-	for temporada := temporadaEnCurso - temporadasAnterioresEnHistorico; temporada <= temporadaEnCurso; temporada++ {
-		edicion, seCorrio := c.Ediciones[temporada]
-		if !seCorrio {
-			continue
-		}
-
-		resultado, participo := edicion.Resultados[corredor]
-		if !participo {
-			resultado = ResultadoNoParticipo()
-		}
-
-		historico[temporada] = resultado
-	}
-
-	return historico
+	return Carrera{nombre: nombre}, nil
 }
