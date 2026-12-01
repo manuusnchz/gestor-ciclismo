@@ -83,20 +83,14 @@ func normalizar(texto string) string {
 	return sinTildes.Replace(strings.ToUpper(sinEspaciosRepetidos))
 }
 
+// resultadoDeLaCelda convierte lo que pone la celda de una carrera que el corredor corrió en su resultado.
 func resultadoDeLaCelda(contenido string) (Resultado, error) {
 	texto := strings.TrimSpace(contenido)
-	if texto == "" {
-		return ResultadoNoParticipo(), nil
-	}
 
 	puntos, err := strconv.Atoi(texto)
 	if err != nil {
 		return Resultado{}, PuntosNoNumericosError{Texto: texto}
 	}
 
-	if puntos < 0 {
-		return Resultado{}, ErrorPuntosNegativos{Valor: puntos}
-	}
-
-	return Resultado{participo: true, puntos: puntos}, nil
+	return Resultado{puntos: puntos}, nil
 }
