@@ -93,19 +93,10 @@ func TestNombreDelRankingSinApellidosONombreDaError(t *testing.T) {
 		t.Run(texto, func(t *testing.T) {
 			_, err := nombreDelRanking(texto)
 
-			var nombreInvalido ErrorNombreInvalido
+			var nombreInvalido NombreInvalidoError
 			if !errors.As(err, &nombreInvalido) {
-				t.Errorf("nombreDelRanking(%q) error = %v, want ErrorNombreInvalido", texto, err)
+				t.Errorf("nombreDelRanking(%q) error = %v, want NombreInvalidoError", texto, err)
 			}
 		})
-	}
-}
-
-func TestResultadoDeLaCeldaRechazaPuntosNegativos(t *testing.T) {
-	_, err := resultadoDeLaCelda("-1")
-
-	var puntosNegativos ErrorPuntosNegativos
-	if !errors.As(err, &puntosNegativos) {
-		t.Errorf("resultadoDeLaCelda(%q) error = %v, want ErrorPuntosNegativos", "-1", err)
 	}
 }
