@@ -111,3 +111,39 @@ func TestNoParticipa(t *testing.T) {
 		t.Errorf("%q sale en las puntuaciones sin haber corrido la carrera", corredor)
 	}
 }
+
+// TestSancionado comprueba con la sanción real de ALMADA en La Nocturna 2025 que un corredor con puntos negativos sale en las puntuaciones con 0 puntos.
+func TestSancionado(t *testing.T) {
+	const (
+		corredor   = "ALMADA, JONATHAN (SUB-23)"
+		laNocturna = "LA NOCTURNA 2025"
+	)
+
+	historico, err := NewHistorico(map[int]string{
+		2025: paginaDelRanking(t, "ranking-2025-puntos-negativos.html"),
+	})
+	if err != nil {
+		t.Fatalf("NewHistorico() error: %v", err)
+	}
+
+	carrera, err := NewCarrera(laNocturna)
+	if err != nil {
+		t.Fatalf("NewCarrera(%q) error: %v", laNocturna, err)
+	}
+
+	nombre, err := nombreDelRanking(corredor)
+	if err != nil {
+		t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
+	}
+
+	puntuaciones := historico.PuntuacionesEn(carrera, temporadaEnCurso)
+
+	i := slices.IndexFunc(puntuaciones, func(p Puntuacion) bool { return p.corredor == nombre })
+	if i == -1 {
+		t.Fatalf("%q no sale en las puntuaciones aunque corrió la carrera", corredor)
+	}
+
+	if got := puntuaciones[i].puntos; got != 0 {
+		t.Errorf("puntos de %q = %d, want 0", corredor, got)
+	}
+}
