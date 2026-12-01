@@ -61,6 +61,7 @@ func celdasDeLaFila(fila string) []celdaDeCarrera {
 	return celdas
 }
 
+// nombreDelRanking saca el nombre y los apellidos del corredor tal como los escribe el ranking, sin la comunidad entre paréntesis; da error si falta alguno de los dos.
 func nombreDelRanking(texto string) (Nombre, error) {
 	sinParentesis, _, _ := strings.Cut(texto, "(")
 	apellidos, nombre, _ := strings.Cut(sinParentesis, ",")
@@ -77,6 +78,7 @@ func nombreDelRanking(texto string) (Nombre, error) {
 	return Nombre{nombre: nombre, apellidos: apellidos}, nil
 }
 
+// normalizar deja el texto en mayúsculas, sin tildes y sin espacios repetidos, para que el mismo corredor se escriba siempre igual.
 func normalizar(texto string) string {
 	sinEspaciosRepetidos := strings.Join(strings.Fields(texto), " ")
 
