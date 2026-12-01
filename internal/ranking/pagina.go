@@ -1,7 +1,6 @@
 package ranking
 
 import (
-	"fmt"
 	"html"
 	"regexp"
 	"strconv"
@@ -14,14 +13,6 @@ var (
 	celdaDeUnaPrueba = regexp.MustCompile(`(?s)title="([^"]*)">(.*?)</p>`)
 	sinTildes        = strings.NewReplacer("Á", "A", "É", "E", "Í", "I", "Ó", "O", "Ú", "U", "Ü", "U")
 )
-
-type PuntosNoNumericosError struct {
-	Texto string
-}
-
-func (e PuntosNoNumericosError) Error() string {
-	return fmt.Sprintf("los puntos no son un número: %q", e.Texto)
-}
 
 func edicionDeLaPagina(prueba string, pagina string) (Edicion, error) {
 	edicion := Edicion{Resultados: make(map[Nombre]Resultado)}
@@ -59,11 +50,11 @@ func nombreDelRanking(texto string) (Nombre, error) {
 	nombre, apellidos = normalizar(nombre), normalizar(apellidos)
 
 	if nombre == "" {
-		return Nombre{}, ErrorNombreInvalido{Motivo: "falta el nombre"}
+		return Nombre{}, NombreInvalidoError{Motivo: "falta el nombre"}
 	}
 
 	if apellidos == "" {
-		return Nombre{}, ErrorNombreInvalido{Motivo: "faltan los apellidos"}
+		return Nombre{}, NombreInvalidoError{Motivo: "faltan los apellidos"}
 	}
 
 	return Nombre{nombre: nombre, apellidos: apellidos}, nil
