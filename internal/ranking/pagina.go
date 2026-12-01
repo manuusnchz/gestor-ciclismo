@@ -8,10 +8,10 @@ import (
 )
 
 var (
-	filaDelRanking   = regexp.MustCompile(`(?s)<tr>(.*?)</tr>`)
-	nombreDeLaFila   = regexp.MustCompile(`(?s)<a class="font-size-18">(.*?)</a>`)
-	celdaDeUnaPrueba = regexp.MustCompile(`(?s)title="([^"]*)">(.*?)</p>`)
-	sinTildes        = strings.NewReplacer("Á", "A", "É", "E", "Í", "I", "Ó", "O", "Ú", "U", "Ü", "U")
+	filaDelRanking    = regexp.MustCompile(`(?s)<tr>(.*?)</tr>`)
+	nombreDeLaFila    = regexp.MustCompile(`(?s)<a class="font-size-18">(.*?)</a>`)
+	celdaDeUnaCarrera = regexp.MustCompile(`(?s)title="([^"]*)">(.*?)</p>`)
+	sinTildes         = strings.NewReplacer("Á", "A", "É", "E", "Í", "I", "Ó", "O", "Ú", "U", "Ü", "U")
 )
 
 // filaDeCorredor es una fila del ranking: el corredor tal como aparece escrito y sus celdas, una por carrera.
@@ -31,34 +31,34 @@ func (c celdaDeCarrera) estaVacia() bool {
 	return strings.TrimSpace(c.contenido) == ""
 }
 
-func edicionDeLaPagina(prueba string, pagina string) (Edicion, error) {
-	edicion := Edicion{Resultados: make(map[Nombre]Resultado)}
+// filasDeLaPagina lee del HTML del ranking la fila de cada corredor con sus celdas.
+func filasDeLaPagina(pagina string) []filaDeCorredor {
+	var filas []filaDeCorredor
 
 	for _, fila := range filaDelRanking.FindAllStringSubmatch(pagina, -1) {
-		textoDelNombre := nombreDeLaFila.FindStringSubmatch(fila[1])
-		if textoDelNombre == nil {
+		corredor := nombreDeLaFila.FindStringSubmatch(fila[1])
+		if corredor == nil {
 			continue
 		}
 
-		contenido, estaLaPrueba := celdaDeLaPrueba(fila[1], prueba)
-		if !estaLaPrueba {
-			continue
-		}
-
-		corredor, err := nombreDelRanking(html.UnescapeString(textoDelNombre[1]))
-		if err != nil {
-			return Edicion{}, err
-		}
-
-		resultado, err := resultadoDeLaCelda(contenido)
-		if err != nil {
-			return Edicion{}, err
-		}
-
-		edicion.Resultados[corredor] = resultado
+		filas = append(filas, filaDeCorredor{
+			corredor: html.UnescapeString(corredor[1]),
+			celdas:   celdasDeLaFila(fila[1]),
+		})
 	}
 
-	return edicion, nil
+	return filas
+}
+
+// celdasDeLaFila lee las celdas de una fila del ranking, cada una con el nombre de su carrera.
+func celdasDeLaFila(fila string) []celdaDeCarrera {
+	var celdas []celdaDeCarrera
+
+	for _, celda := range celdaDeUnaCarrera.FindAllStringSubmatch(fila, -1) {
+		celdas = append(celdas, celdaDeCarrera{carrera: html.UnescapeString(celda[1]), contenido: celda[2]})
+	}
+
+	return celdas
 }
 
 func nombreDelRanking(texto string) (Nombre, error) {
@@ -81,16 +81,6 @@ func normalizar(texto string) string {
 	sinEspaciosRepetidos := strings.Join(strings.Fields(texto), " ")
 
 	return sinTildes.Replace(strings.ToUpper(sinEspaciosRepetidos))
-}
-
-func celdaDeLaPrueba(fila string, prueba string) (string, bool) {
-	for _, celda := range celdaDeUnaPrueba.FindAllStringSubmatch(fila, -1) {
-		if strings.TrimSpace(html.UnescapeString(celda[1])) == prueba {
-			return celda[2], true
-		}
-	}
-
-	return "", false
 }
 
 func resultadoDeLaCelda(contenido string) (Resultado, error) {
