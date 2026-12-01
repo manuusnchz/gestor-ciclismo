@@ -1,6 +1,6 @@
 lenguaje: go
-entidad: internal/ranking/carrera.go
+entidad: internal/ranking/historico.go
 automatizar:
   fichero: Makefile
   orden: make
-test: internal/ranking/carrera_test.go
+test: internal/ranking/historico_test.go
