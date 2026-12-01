@@ -28,3 +28,21 @@ func (h *Historico) anotarPagina(temporada int, pagina string) error {
 
 	return nil
 }
+
+// anotarFila anota al corredor de una fila del ranking sus resultados en las carreras de esa temporada.
+func (h *Historico) anotarFila(temporada int, fila filaDeCorredor) error {
+	nombre, err := nombreDelRanking(fila.corredor)
+	if err != nil {
+		return err
+	}
+
+	corredor := h.corredorLlamado(nombre)
+
+	for _, celda := range fila.celdas {
+		if err := anotarCelda(corredor, temporada, celda); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
