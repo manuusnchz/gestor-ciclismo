@@ -165,6 +165,38 @@ func TestPuntosNoNumericos(t *testing.T) {
 	}
 }
 
+// TestResultadosDistintos comprueba que si el ranking da a un corredor dos resultados distintos en la misma carrera y temporada, el histórico no se construye y da ResultadosDistintosError con el corredor, la carrera y la temporada.
+func TestResultadosDistintos(t *testing.T) {
+	const (
+		corredor     = "ALMADA, JONATHAN (SUB-23)"
+		cidadeDeVigo = "LI GRAN PREMIO CICLISTA CIDADE DE VIGO - JORNADA 1"
+	)
+
+	_, err := NewHistorico(map[int]string{
+		2025: paginaDelRanking(t, "ranking-2025-resultados-distintos.html"),
+	})
+
+	var resultadosDistintos ResultadosDistintosError
+	if !errors.As(err, &resultadosDistintos) {
+		t.Fatalf("NewHistorico() error = %v, want ResultadosDistintosError", err)
+	}
+
+	nombre, err := nombreDelRanking(corredor)
+	if err != nil {
+		t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
+	}
+
+	carrera, err := NewCarrera(cidadeDeVigo)
+	if err != nil {
+		t.Fatalf("NewCarrera(%q) error: %v", cidadeDeVigo, err)
+	}
+
+	want := ResultadosDistintosError{Corredor: nombre, Carrera: carrera, Temporada: 2025}
+	if resultadosDistintos != want {
+		t.Errorf("ResultadosDistintosError = %+v, want %+v", resultadosDistintos, want)
+	}
+}
+
 // TestCambiaDeNombre comprueba con la Bidasoa Itzulia, que cada temporada sale con otro nombre en el ranking, que las ediciones con nombre distinto cuentan como carreras distintas: en la de 2026 solo sale quien corrió esa edición.
 func TestCambiaDeNombre(t *testing.T) {
 	const (
