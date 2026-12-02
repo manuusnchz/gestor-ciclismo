@@ -27,8 +27,8 @@ func paginaDelRanking(t *testing.T, fichero string) string {
 	return string(contenido)
 }
 
-// puntuacionesDelTrofeoGuerrita construye el histórico con los recortes de las tres temporadas y consulta el Trofeo Guerrita.
-func puntuacionesDelTrofeoGuerrita(t *testing.T) []Puntuacion {
+// puntuacionesDe construye el histórico con los recortes de las tres temporadas y consulta la carrera con ese nombre.
+func puntuacionesDe(t *testing.T, nombreDeLaCarrera string) []Puntuacion {
 	t.Helper()
 
 	historico, err := NewHistorico(map[int]string{
@@ -40,16 +40,16 @@ func puntuacionesDelTrofeoGuerrita(t *testing.T) []Puntuacion {
 		t.Fatalf("NewHistorico() error: %v", err)
 	}
 
-	carrera, err := NewCarrera(trofeoGuerrita)
+	carrera, err := NewCarrera(nombreDeLaCarrera)
 	if err != nil {
-		t.Fatalf("NewCarrera(%q) error: %v", trofeoGuerrita, err)
+		t.Fatalf("NewCarrera(%q) error: %v", nombreDeLaCarrera, err)
 	}
 
 	return historico.PuntuacionesEn(carrera, temporadaEnCurso)
 }
 
 func TestPuntuacionesEnOrdenaDeMasAMenosPuntosYLosEmpatesPorOrdenAlfabetico(t *testing.T) {
-	puntuaciones := puntuacionesDelTrofeoGuerrita(t)
+	puntuaciones := puntuacionesDe(t, trofeoGuerrita)
 
 	for i := 1; i < len(puntuaciones); i++ {
 		anterior, siguiente := puntuaciones[i-1], puntuaciones[i]
@@ -66,7 +66,7 @@ func TestPuntuacionesEnOrdenaDeMasAMenosPuntosYLosEmpatesPorOrdenAlfabetico(t *t
 
 // TestPuntuacionesEnSumaLaTemporadaEnCursoYLasDosAnteriores comprueba con corredores reales del Trofeo Guerrita que la suma sigue las reglas de #31: la celda vacía no suma, un 0 resta 5 y un corredor que cambia de comunidad suma como uno solo.
 func TestPuntuacionesEnSumaLaTemporadaEnCursoYLasDosAnteriores(t *testing.T) {
-	puntuaciones := puntuacionesDelTrofeoGuerrita(t)
+	puntuaciones := puntuacionesDe(t, trofeoGuerrita)
 
 	casos := []struct {
 		caso     string
@@ -106,7 +106,7 @@ func TestNoParticipa(t *testing.T) {
 		t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
 	}
 
-	puntuaciones := puntuacionesDelTrofeoGuerrita(t)
+	puntuaciones := puntuacionesDe(t, trofeoGuerrita)
 
 	if slices.ContainsFunc(puntuaciones, func(p Puntuacion) bool { return p.corredor == nombre }) {
 		t.Errorf("%q sale en las puntuaciones sin haber corrido la carrera", corredor)
@@ -162,5 +162,28 @@ func TestPuntosNoNumericos(t *testing.T) {
 
 	if want := "abc"; puntosNoNumericos.Texto != want {
 		t.Errorf("PuntosNoNumericosError.Texto = %q, want %q", puntosNoNumericos.Texto, want)
+	}
+}
+
+// TestCambiaDeNombre comprueba con la Bidasoa Itzulia, que cada temporada sale con otro nombre en el ranking, que las ediciones con nombre distinto cuentan como carreras distintas: en la de 2026 solo sale quien corrió esa edición.
+func TestCambiaDeNombre(t *testing.T) {
+	const (
+		bidasoa2026 = "52. BIDASOA ITZULIA 2026"
+		corredor    = "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)"
+	)
+
+	nombre, err := nombreDelRanking(corredor)
+	if err != nil {
+		t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
+	}
+
+	puntuaciones := puntuacionesDe(t, bidasoa2026)
+
+	if len(puntuaciones) != 1 || puntuaciones[0].corredor != nombre {
+		t.Fatalf("puntuaciones de %q = %v, want solo %q", bidasoa2026, puntuaciones, corredor)
+	}
+
+	if got := puntuaciones[0].puntos; got != -penalizacionPorNoPuntuar {
+		t.Errorf("puntos de %q = %d, want %d", corredor, got, -penalizacionPorNoPuntuar)
 	}
 }
