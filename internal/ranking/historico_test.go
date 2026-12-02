@@ -197,6 +197,18 @@ func TestResultadosDistintos(t *testing.T) {
 	}
 }
 
+// TestCarreraSinNombre comprueba que si una celda del ranking tiene puntos pero no el nombre de la carrera, el histórico no se construye y da CarreraSinNombreError.
+func TestCarreraSinNombre(t *testing.T) {
+	_, err := NewHistorico(map[int]string{
+		2025: paginaDelRanking(t, "ranking-2025-carrera-sin-nombre.html"),
+	})
+
+	var carreraSinNombre CarreraSinNombreError
+	if !errors.As(err, &carreraSinNombre) {
+		t.Fatalf("NewHistorico() error = %v, want CarreraSinNombreError", err)
+	}
+}
+
 // TestCambiaDeNombre comprueba con la Bidasoa Itzulia, que cada temporada sale con otro nombre en el ranking, que las ediciones con nombre distinto cuentan como carreras distintas: en la de 2026 solo sale quien corrió esa edición.
 func TestCambiaDeNombre(t *testing.T) {
 	const (
