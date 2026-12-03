@@ -83,12 +83,12 @@ func anotarCelda(corredor *Corredor, temporada int, celda celdaDeCarrera) error 
 }
 
 // Puntuacion es lo que ha sumado un corredor en una carrera entre la temporada en curso y las dos anteriores.
-type Puntuacion struct {
+type Puntuacion struct { // sin campos públicos ni métodos hasta que algún issue necesite leerla desde fuera del paquete
 	corredor Nombre
 	puntos   int
 }
 
-// PuntuacionesEn devuelve los corredores que han corrido la carrera en la temporada en curso o en las dos anteriores, de más a menos puntos y, si empatan, por orden alfabético.
+// PuntuacionesEn devuelve los corredores que han corrido la carrera en la temporada en curso o en las dos anteriores, de más a menos puntos y, si empatan, por orden alfabético. Solo cuenta las ediciones con el mismo nombre: si la carrera ha cambiado de nombre, salen solo los que han corrido las ediciones con el nombre que se consulta.
 func (h *Historico) PuntuacionesEn(carrera Carrera, temporadaEnCurso int) []Puntuacion {
 	var puntuaciones []Puntuacion
 

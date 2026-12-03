@@ -15,8 +15,10 @@ type participacion struct {
 func (c *Corredor) anotar(carrera Carrera, temporada int, resultado Resultado) error {
 	clave := participacion{carrera: carrera, temporada: temporada}
 
+	// La página del ranking trae la tabla dos veces, así que el mismo resultado repetido no es un error; uno distinto sí.
 	anterior, yaEstaba := c.resultados[clave]
-	if yaEstaba && anterior != resultado {
+	seContradice := yaEstaba && anterior != resultado
+	if seContradice {
 		return ResultadosDistintosError{Corredor: c.nombre, Carrera: carrera, Temporada: temporada}
 	}
 

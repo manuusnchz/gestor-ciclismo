@@ -2,7 +2,7 @@ package ranking
 
 import "strings"
 
-// Carrera es una carrera del ranking, identificada por su nombre exacto.
+// Carrera es una carrera del ranking, identificada por su nombre exacto: es la misma carrera en distintas temporadas solo si se llama igual, y si cambia de nombre (edición, año, patrocinador) cuenta como otra carrera.
 type Carrera struct {
 	nombre string
 }

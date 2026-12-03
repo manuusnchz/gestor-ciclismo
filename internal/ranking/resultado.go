@@ -12,9 +12,14 @@ func (r Resultado) puntosQueSuma() int {
 	switch {
 	case r.puntos == 0:
 		return -penalizacionPorNoPuntuar
-	case r.puntos < 0:
+	case r.esSancion():
 		return 0
 	default:
 		return r.puntos
 	}
+}
+
+// esSancion indica si los puntos son una sanción de la RFEC (puntos negativos), que no dice nada del rendimiento del corredor en la carrera.
+func (r Resultado) esSancion() bool {
+	return r.puntos < 0
 }
