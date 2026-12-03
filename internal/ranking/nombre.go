@@ -1,21 +1,7 @@
 package ranking
 
+// Nombre identifica a un corredor por su nombre y apellidos, sin la comunidad que el ranking pone entre paréntesis.
 type Nombre struct {
 	nombre    string
 	apellidos string
-}
-
-func NuevoNombre(nombre string, apellidos string) (Nombre, error) {
-	if nombre == "" {
-		return Nombre{}, ErrorNombreInvalido{Motivo: "falta el nombre"}
-	}
-
-	if apellidos == "" {
-		return Nombre{}, ErrorNombreInvalido{Motivo: "faltan los apellidos"}
-	}
-
-	return Nombre{
-		nombre:    nombre,
-		apellidos: apellidos,
-	}, nil
 }
