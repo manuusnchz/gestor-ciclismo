@@ -13,7 +13,6 @@ const (
 	trofeoGuerrita   = "TROFEO GUERRITA -MEMORIAL JUAN ROMERO Y DIEGO SANCHEZ-"
 )
 
-// paginaDelRanking lee de testdata el recorte de una página del ranking.
 func paginaDelRanking(t *testing.T, fichero string) string {
 	t.Helper()
 
@@ -27,7 +26,6 @@ func paginaDelRanking(t *testing.T, fichero string) string {
 	return string(contenido)
 }
 
-// puntuacionesDe construye el histórico con los recortes de las tres temporadas y consulta la carrera con ese nombre.
 func puntuacionesDe(t *testing.T, nombreDeLaCarrera string) []Puntuacion {
 	t.Helper()
 
@@ -64,7 +62,6 @@ func TestPuntuacionesEnOrdenaDeMasAMenosPuntosYLosEmpatesPorOrdenAlfabetico(t *t
 	}
 }
 
-// TestPuntuacionesEnSumaLaTemporadaEnCursoYLasDosAnteriores comprueba con corredores reales del Trofeo Guerrita que la suma sigue las reglas de #31: la celda vacía no suma, un 0 resta 5 y un corredor que cambia de comunidad suma como uno solo.
 func TestPuntuacionesEnSumaLaTemporadaEnCursoYLasDosAnteriores(t *testing.T) {
 	puntuaciones := puntuacionesDe(t, trofeoGuerrita)
 
@@ -97,7 +94,6 @@ func TestPuntuacionesEnSumaLaTemporadaEnCursoYLasDosAnteriores(t *testing.T) {
 	}
 }
 
-// TestNoParticipa comprueba que un corredor que está en el ranking de las tres temporadas pero nunca ha corrido el Trofeo Guerrita no sale en las puntuaciones.
 func TestNoParticipa(t *testing.T) {
 	const corredor = "BRA CASANUEVA, TIRSO (SUB-23) (CAN)"
 
@@ -113,7 +109,6 @@ func TestNoParticipa(t *testing.T) {
 	}
 }
 
-// TestSancionado comprueba con la sanción real de ALMADA en La Nocturna 2025 que un corredor con puntos negativos sale en las puntuaciones con 0 puntos.
 func TestSancionado(t *testing.T) {
 	const (
 		corredor   = "ALMADA, JONATHAN (SUB-23)"
@@ -149,7 +144,6 @@ func TestSancionado(t *testing.T) {
 	}
 }
 
-// TestPuntosNoNumericos comprueba que si una celda del ranking tiene algo que no es un número, el histórico no se construye y da PuntosNoNumericosError.
 func TestPuntosNoNumericos(t *testing.T) {
 	_, err := NewHistorico(map[int]string{
 		2025: paginaDelRanking(t, "ranking-2025-puntos-no-numericos.html"),
@@ -165,7 +159,6 @@ func TestPuntosNoNumericos(t *testing.T) {
 	}
 }
 
-// TestResultadosDistintos comprueba que si el ranking da a un corredor dos resultados distintos en la misma carrera y temporada, el histórico no se construye y da ResultadosDistintosError con el corredor, la carrera y la temporada.
 func TestResultadosDistintos(t *testing.T) {
 	const (
 		corredor     = "ALMADA, JONATHAN (SUB-23)"
@@ -197,7 +190,6 @@ func TestResultadosDistintos(t *testing.T) {
 	}
 }
 
-// TestCarreraSinNombre comprueba que si una celda del ranking tiene puntos pero no el nombre de la carrera, el histórico no se construye y da CarreraSinNombreError.
 func TestCarreraSinNombre(t *testing.T) {
 	_, err := NewHistorico(map[int]string{
 		2025: paginaDelRanking(t, "ranking-2025-carrera-sin-nombre.html"),
@@ -209,7 +201,6 @@ func TestCarreraSinNombre(t *testing.T) {
 	}
 }
 
-// TestCambiaDeNombre comprueba con la Bidasoa Itzulia, que cada temporada sale con otro nombre en el ranking, que las ediciones con nombre distinto cuentan como carreras distintas: en la de 2026 solo sale quien corrió esa edición.
 func TestCambiaDeNombre(t *testing.T) {
 	const (
 		bidasoa2026 = "52. BIDASOA ITZULIA 2026"

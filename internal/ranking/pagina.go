@@ -14,24 +14,20 @@ var (
 	sinTildes         = strings.NewReplacer("Á", "A", "É", "E", "Í", "I", "Ó", "O", "Ú", "U", "Ü", "U")
 )
 
-// filaDeCorredor es una fila del ranking: el corredor tal como aparece escrito y sus celdas, una por carrera.
 type filaDeCorredor struct {
 	corredor string
 	celdas   []celdaDeCarrera
 }
 
-// celdaDeCarrera es la celda de una carrera en una fila del ranking: el nombre de la carrera y lo que pone dentro.
 type celdaDeCarrera struct {
 	carrera   string
 	contenido string
 }
 
-// estaVacia indica si la celda está en blanco, es decir, si el corredor no corrió esa carrera.
 func (c celdaDeCarrera) estaVacia() bool {
 	return strings.TrimSpace(c.contenido) == ""
 }
 
-// filasDeLaPagina lee del HTML del ranking la fila de cada corredor con sus celdas.
 func filasDeLaPagina(pagina string) []filaDeCorredor {
 	var filas []filaDeCorredor
 
@@ -50,7 +46,6 @@ func filasDeLaPagina(pagina string) []filaDeCorredor {
 	return filas
 }
 
-// celdasDeLaFila lee las celdas de una fila del ranking, cada una con el nombre de su carrera.
 func celdasDeLaFila(fila string) []celdaDeCarrera {
 	var celdas []celdaDeCarrera
 
@@ -61,7 +56,6 @@ func celdasDeLaFila(fila string) []celdaDeCarrera {
 	return celdas
 }
 
-// nombreDelRanking saca el nombre y los apellidos del corredor tal como los escribe el ranking, sin la comunidad entre paréntesis; da error si falta alguno de los dos.
 func nombreDelRanking(texto string) (Nombre, error) {
 	sinParentesis, _, _ := strings.Cut(texto, "(")
 	apellidos, nombre, _ := strings.Cut(sinParentesis, ",")
@@ -78,14 +72,12 @@ func nombreDelRanking(texto string) (Nombre, error) {
 	return Nombre{nombre: nombre, apellidos: apellidos}, nil
 }
 
-// normalizar deja el texto en mayúsculas, sin tildes y sin espacios repetidos, para que el mismo corredor se escriba siempre igual.
 func normalizar(texto string) string {
 	sinEspaciosRepetidos := strings.Join(strings.Fields(texto), " ")
 
 	return sinTildes.Replace(strings.ToUpper(sinEspaciosRepetidos))
 }
 
-// resultadoDeLaCelda convierte lo que pone la celda de una carrera que el corredor corrió en su resultado.
 func resultadoDeLaCelda(contenido string) (Resultado, error) {
 	texto := strings.TrimSpace(contenido)
 
