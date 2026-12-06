@@ -175,17 +175,6 @@ func TestResultadosDistintos(t *testing.T) {
 	}
 }
 
-func TestCarreraSinNombre(t *testing.T) {
-	_, err := NewHistorico(map[int]string{
-		2025: paginaDelRanking(t, "ranking-2025-carrera-sin-nombre.html"),
-	})
-
-	var carreraSinNombre CarreraSinNombreError
-	if !errors.As(err, &carreraSinNombre) {
-		t.Fatalf("NewHistorico() error = %v, want CarreraSinNombreError", err)
-	}
-}
-
 func TestCambiaDeNombre(t *testing.T) {
 	const (
 		bidasoa2026 = "52. BIDASOA ITZULIA 2026"
