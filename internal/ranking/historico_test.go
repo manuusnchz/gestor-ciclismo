@@ -47,17 +47,28 @@ func puntuacionesDe(t *testing.T, nombreDeLaCarrera string) []Puntuacion {
 }
 
 func TestPuntuacionesEnOrdenaDeMasAMenosPuntosYLosEmpatesPorOrdenAlfabetico(t *testing.T) {
+	want := []string{
+		"CEPA SERVER, DANIEL (SUB-23) (VLC)",
+		"DIAZ TOMAS, DARIO (SUB-23) (MUR)",
+		"CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
+		"CROZZOLO, FABRIZIO GERMAN (SUB-23) (CYL)",
+		"GRANADOS BONILLA, ALEJANDRO (SUB-23) (GAL)",
+	}
+
 	puntuaciones := puntuacionesDe(t, trofeoGuerrita)
 
-	for i := 1; i < len(puntuaciones); i++ {
-		anterior, siguiente := puntuaciones[i-1], puntuaciones[i]
+	if len(puntuaciones) != len(want) {
+		t.Fatalf("puntuaciones de %q = %v, want %d corredores", trofeoGuerrita, puntuaciones, len(want))
+	}
 
-		if anterior.puntos < siguiente.puntos {
-			t.Errorf("%v va antes que %v con menos puntos", anterior, siguiente)
+	for i, corredor := range want {
+		nombre, err := nombreDelRanking(corredor)
+		if err != nil {
+			t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
 		}
 
-		if anterior.puntos == siguiente.puntos && anterior.corredor.apellidos > siguiente.corredor.apellidos {
-			t.Errorf("%v va antes que %v con los mismos puntos y sin seguir el orden alfabético", anterior, siguiente)
+		if puntuaciones[i].corredor != nombre {
+			t.Errorf("puesto %d = %v, want %q", i+1, puntuaciones[i].corredor, corredor)
 		}
 	}
 }
