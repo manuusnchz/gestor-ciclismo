@@ -1,5 +1,7 @@
 package ranking
 
+import "fmt"
+
 type Corredor struct {
 	nombre     Nombre
 	resultados map[participacion]Resultado
@@ -40,4 +42,15 @@ func (c *Corredor) puntosEn(carrera Carrera, temporadaEnCurso int) (int, bool) {
 	}
 
 	return puntos, laCorrio
+}
+
+type ResultadosDistintosError struct {
+	Corredor  Nombre
+	Carrera   Carrera
+	Temporada int
+}
+
+func (e ResultadosDistintosError) Error() string {
+	return fmt.Sprintf("%s, %s tiene dos resultados distintos en %q en %d",
+		e.Corredor.apellidos, e.Corredor.nombre, e.Carrera.nombre, e.Temporada)
 }
