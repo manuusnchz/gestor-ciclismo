@@ -12,7 +12,6 @@ var (
 	filaDelRanking    = regexp.MustCompile(`(?s)<tr>(.*?)</tr>`)
 	nombreDeLaFila    = regexp.MustCompile(`(?s)<a class="font-size-18">(.*?)</a>`)
 	celdaDeUnaCarrera = regexp.MustCompile(`(?s)title="([^"]*)">(.*?)</p>`)
-	sinTildes         = strings.NewReplacer("Á", "A", "É", "E", "Í", "I", "Ó", "O", "Ú", "U", "Ü", "U")
 )
 
 type filaDeCorredor struct {
@@ -60,7 +59,7 @@ func celdasDeLaFila(fila string) []celdaDeCarrera {
 func nombreDelRanking(texto string) (Nombre, error) {
 	sinParentesis, _, _ := strings.Cut(texto, "(")
 	apellidos, nombre, _ := strings.Cut(sinParentesis, ",")
-	nombre, apellidos = normalizar(nombre), normalizar(apellidos)
+	nombre, apellidos = strings.TrimSpace(nombre), strings.TrimSpace(apellidos)
 
 	if nombre == "" {
 		return Nombre{}, NombreInvalidoError{Motivo: "falta el nombre"}
@@ -71,12 +70,6 @@ func nombreDelRanking(texto string) (Nombre, error) {
 	}
 
 	return Nombre{nombre: nombre, apellidos: apellidos}, nil
-}
-
-func normalizar(texto string) string {
-	sinEspaciosRepetidos := strings.Join(strings.Fields(texto), " ")
-
-	return sinTildes.Replace(strings.ToUpper(sinEspaciosRepetidos))
 }
 
 func resultadoDeLaCelda(contenido string) (Resultado, error) {
