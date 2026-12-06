@@ -1,6 +1,7 @@
 package ranking
 
 import (
+	"fmt"
 	"html"
 	"regexp"
 	"strconv"
@@ -87,4 +88,20 @@ func resultadoDeLaCelda(contenido string) (Resultado, error) {
 	}
 
 	return Resultado{puntos: puntos}, nil
+}
+
+type NombreInvalidoError struct {
+	Motivo string
+}
+
+func (e NombreInvalidoError) Error() string {
+	return fmt.Sprintf("nombre inválido: %s", e.Motivo)
+}
+
+type PuntosNoNumericosError struct {
+	Texto string
+}
+
+func (e PuntosNoNumericosError) Error() string {
+	return fmt.Sprintf("los puntos no son un número: %q", e.Texto)
 }
