@@ -203,7 +203,7 @@ func TestCambiaDeNombre(t *testing.T) {
 		t.Fatalf("puntuaciones de %q = %v, want solo %q", bidasoa2026, puntuaciones, corredor)
 	}
 
-	if got := puntuaciones[0].puntos; got != -penalizacionPorNoPuntuar {
-		t.Errorf("puntos de %q = %d, want %d", corredor, got, -penalizacionPorNoPuntuar)
+	if got := puntuaciones[0].puntos; got != -5 {
+		t.Errorf("puntos de %q = %d, want -5", corredor, got)
 	}
 }
