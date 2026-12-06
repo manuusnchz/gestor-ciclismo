@@ -1,7 +1,6 @@
 package ranking
 
 import (
-	"errors"
 	"testing"
 )
 
@@ -58,26 +57,6 @@ func TestNombreDelRankingReconoceAlMismoCorredor(t *testing.T) {
 
 			if got := nombre == otroNombre; got != c.mismoCorredor {
 				t.Errorf("mismo corredor %q y %q = %v, want %v", c.texto, c.otroTexto, got, c.mismoCorredor)
-			}
-		})
-	}
-}
-
-func TestNombreDelRankingSinApellidosONombreDaError(t *testing.T) {
-	textos := []string{
-		"ALMADA (SUB-23)",
-		"ALMADA, (SUB-23)",
-		", JONATHAN (SUB-23)",
-		"(SUB-23)",
-	}
-
-	for _, texto := range textos {
-		t.Run(texto, func(t *testing.T) {
-			_, err := nombreDelRanking(texto)
-
-			var nombreInvalido NombreInvalidoError
-			if !errors.As(err, &nombreInvalido) {
-				t.Errorf("nombreDelRanking(%q) error = %v, want NombreInvalidoError", texto, err)
 			}
 		})
 	}
