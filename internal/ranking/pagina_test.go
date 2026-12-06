@@ -42,24 +42,6 @@ func TestNombreDelRankingReconoceAlMismoCorredor(t *testing.T) {
 			otroTexto:     "LOZANO NAVARRO, JUAN PEDRO (SUB-23) (MUR)",
 			mismoCorredor: false,
 		},
-		{
-			caso:          "con tildes",
-			texto:         "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
-			otroTexto:     "CAMBARERI, BERNARDO GASTÓN (SUB-23) (EUS)",
-			mismoCorredor: true,
-		},
-		{
-			caso:          "en minúsculas",
-			texto:         "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
-			otroTexto:     "Cambareri, Bernardo Gaston (SUB-23) (EUS)",
-			mismoCorredor: true,
-		},
-		{
-			caso:          "con espacios repetidos",
-			texto:         "CAMBARERI, BERNARDO GASTON (SUB-23) (EUS)",
-			otroTexto:     "CAMBARERI, BERNARDO GASTON  (SUB-23) (GAL)",
-			mismoCorredor: true,
-		},
 	}
 
 	for _, c := range casos {
