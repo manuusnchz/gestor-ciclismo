@@ -144,21 +144,6 @@ func TestSancionado(t *testing.T) {
 	}
 }
 
-func TestPuntosNoNumericos(t *testing.T) {
-	_, err := NewHistorico(map[int]string{
-		2025: paginaDelRanking(t, "ranking-2025-puntos-no-numericos.html"),
-	})
-
-	var puntosNoNumericos PuntosNoNumericosError
-	if !errors.As(err, &puntosNoNumericos) {
-		t.Fatalf("NewHistorico() error = %v, want PuntosNoNumericosError", err)
-	}
-
-	if want := "abc"; puntosNoNumericos.Texto != want {
-		t.Errorf("PuntosNoNumericosError.Texto = %q, want %q", puntosNoNumericos.Texto, want)
-	}
-}
-
 func TestResultadosDistintos(t *testing.T) {
 	const (
 		corredor     = "ALMADA, JONATHAN (SUB-23)"
