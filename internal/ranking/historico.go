@@ -2,6 +2,7 @@ package ranking
 
 import (
 	"cmp"
+	"fmt"
 	"slices"
 )
 
@@ -46,6 +47,21 @@ func (h *Historico) anotarFila(temporada int, fila filaDeCorredor) error {
 	}
 
 	return nil
+}
+
+type FilaDelRankingError struct {
+	Temporada int
+	Corredor  string
+	Carrera   string
+	Causa     error
+}
+
+func (e FilaDelRankingError) Error() string {
+	return fmt.Sprintf("temporada %d, corredor %q, carrera %q: %v", e.Temporada, e.Corredor, e.Carrera, e.Causa)
+}
+
+func (e FilaDelRankingError) Unwrap() error {
+	return e.Causa
 }
 
 func (h *Historico) corredorLlamado(nombre Nombre) *Corredor {
