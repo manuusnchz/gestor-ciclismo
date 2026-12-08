@@ -36,7 +36,10 @@ No usar ninguna biblioteca tarda lo mismo que las más rápidas, así que añadi
 
 ### Criterios
 
-1. **Tiempo de `go test`**: igual que en las aserciones, cuánto tarda de media `go test -count=1` con el mismo test escrito con cada uno, medido con hyperfine. Incluye compilar y enlazar el binario del test con el framework, además de ejecutarlo, porque es lo que se lanza cada vez con `make test`.
+1. **Código aparte de los tests**: cuántos ficheros y líneas hay que escribir, además de los propios tests, para que `go test` los ejecute.
+2. **Tiempo de `go test`**: cuánto tarda de media `go test -count=1` con todos los tests del proyecto escritos con cada uno, medido con hyperfine. Si las medidas se solapan con la σ, cuentan como empate.
+
+Elegiré el más rápido sesún el criterio 2, el tiempo de go test. En caso de empate, el desempate lo hará el criterio 1, siendo el que menos código a parte de los test tenga el elegido.
 
 ### Opciones
 
