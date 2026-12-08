@@ -38,12 +38,13 @@ func puntuacionesDe(t *testing.T, nombreDeLaCarrera string) []Puntuacion {
 		t.Fatalf("NewHistorico() error: %v", err)
 	}
 
-	carrera, err := NewCarrera(nombreDeLaCarrera)
+	puntuaciones, err := historico.PuntuacionesEn(nombreDeLaCarrera, temporadaEnCurso)
 	if err != nil {
-		t.Fatalf("NewCarrera(%q) error: %v", nombreDeLaCarrera, err)
+		t.Fatalf("PuntuacionesEn(%q) error: %v", nombreDeLaCarrera, err)
 	}
 
-	return historico.PuntuacionesEn(carrera, temporadaEnCurso)
+	return puntuaciones
+
 }
 
 func TestPuntuacionesEnOrdenaDeMasAMenosPuntosYLosEmpatesPorOrdenAlfabetico(t *testing.T) {
@@ -133,17 +134,15 @@ func TestSancionado(t *testing.T) {
 		t.Fatalf("NewHistorico() error: %v", err)
 	}
 
-	carrera, err := NewCarrera(laNocturna)
-	if err != nil {
-		t.Fatalf("NewCarrera(%q) error: %v", laNocturna, err)
-	}
-
 	nombre, err := nombreDelRanking(corredor)
 	if err != nil {
 		t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
 	}
 
-	puntuaciones := historico.PuntuacionesEn(carrera, temporadaEnCurso)
+	puntuaciones, err := historico.PuntuacionesEn(laNocturna, temporadaEnCurso)
+	if err != nil {
+		t.Fatalf("PuntuacionesEn(%q) error: %v", laNocturna, err)
+	}
 
 	i := slices.IndexFunc(puntuaciones, func(p Puntuacion) bool { return p.corredor == nombre })
 	if i == -1 {
@@ -175,14 +174,8 @@ func TestResultadosDistintos(t *testing.T) {
 		t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
 	}
 
-	carrera, err := NewCarrera(cidadeDeVigo)
-	if err != nil {
-		t.Fatalf("NewCarrera(%q) error: %v", cidadeDeVigo, err)
-	}
-
-	want := ResultadosDistintosError{Corredor: nombre, Carrera: carrera, Temporada: 2025}
-	if resultadosDistintos != want {
-		t.Errorf("ResultadosDistintosError = %+v, want %+v", resultadosDistintos, want)
+	if resultadosDistintos.Corredor != nombre || resultadosDistintos.Carrera.nombre != cidadeDeVigo || resultadosDistintos.Temporada != 2025 {
+		t.Errorf("ResultadosDistintosError = %+v, want corredor %q, carrera %q y temporada 2025", resultadosDistintos, corredor, cidadeDeVigo)
 	}
 }
 

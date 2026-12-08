@@ -97,7 +97,12 @@ type Puntuacion struct {
 	puntos   int
 }
 
-func (h *Historico) PuntuacionesEn(carrera Carrera, temporadaEnCurso int) []Puntuacion {
+func (h *Historico) PuntuacionesEn(nombreDeLaCarrera string, temporadaEnCurso int) ([]Puntuacion, error) {
+	carrera, err := NewCarrera(nombreDeLaCarrera)
+	if err != nil {
+		return nil, err
+	}
+
 	var puntuaciones []Puntuacion
 
 	for nombre, corredor := range h.corredores {
@@ -109,7 +114,7 @@ func (h *Historico) PuntuacionesEn(carrera Carrera, temporadaEnCurso int) []Punt
 
 	slices.SortFunc(puntuaciones, deMasAMenosPuntos)
 
-	return puntuaciones
+	return puntuaciones, nil
 }
 
 func deMasAMenosPuntos(a, b Puntuacion) int {
