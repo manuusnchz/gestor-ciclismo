@@ -1,8 +1,8 @@
-FROM golang:latest
+FROM golang:alpine
 
 WORKDIR /app/test
 
-RUN useradd -m manu && mkdir /app/cache && chmod 777 /app/cache
+RUN adduser -D manu && mkdir /app/cache && chmod 777 /app/cache
 
 ENV GOCACHE=/app/cache
 
