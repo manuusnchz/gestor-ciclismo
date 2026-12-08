@@ -56,22 +56,6 @@ func celdasDeLaFila(fila string) []celdaDeCarrera {
 	return celdas
 }
 
-func nombreDelRanking(texto string) (Nombre, error) {
-	sinParentesis, _, _ := strings.Cut(texto, "(")
-	apellidos, nombre, _ := strings.Cut(sinParentesis, ",")
-	nombre, apellidos = strings.TrimSpace(nombre), strings.TrimSpace(apellidos)
-
-	if nombre == "" {
-		return Nombre{}, NombreInvalidoError{Motivo: "falta el nombre"}
-	}
-
-	if apellidos == "" {
-		return Nombre{}, NombreInvalidoError{Motivo: "faltan los apellidos"}
-	}
-
-	return Nombre{nombre: nombre, apellidos: apellidos}, nil
-}
-
 func resultadoDeLaCelda(contenido string) (Resultado, error) {
 	texto := strings.TrimSpace(contenido)
 
@@ -81,14 +65,6 @@ func resultadoDeLaCelda(contenido string) (Resultado, error) {
 	}
 
 	return Resultado{puntos: puntos}, nil
-}
-
-type NombreInvalidoError struct {
-	Motivo string
-}
-
-func (e NombreInvalidoError) Error() string {
-	return fmt.Sprintf("nombre inválido: %s", e.Motivo)
 }
 
 type PuntosNoNumericosError struct {
