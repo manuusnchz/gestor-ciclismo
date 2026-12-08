@@ -1,8 +1,8 @@
-FROM golang:alpine
+FROM debian:latest
 
 WORKDIR /app/test
 
-RUN adduser -D manu && mkdir /app/cache && chmod 777 /app/cache && apk add --no-cache make
+RUN useradd -m manu && mkdir /app/cache && chmod 777 /app/cache
 
 ENV GOCACHE=/app/cache
 
