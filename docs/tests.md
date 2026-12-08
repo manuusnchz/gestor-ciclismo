@@ -52,15 +52,20 @@ He buscado en la misma sección de awesome-go las que sirven para agrupar los te
 
 ### Pruebas
 
-Los pruebo igual que las aserciones, pero esta vez con `--runs 30` desde el principio. gospecify no lo pruebo porque no compila: tiene dos paquetes distintos en el mismo directorio.
+Paso los tests del paquete `ranking` (los de `historico_test.go`) a cada framework, en una copia del paquete fuera del repositorio. Las versiones de cada framework las genero con IA, y compruebo que fallan si cambio a propósito la regla del 0, la de los resultados distintos o la de los paréntesis del nombre. gospecify no lo pruebo porque no compila: tiene dos paquetes distintos en el mismo directorio. Todos los demás pueden escribir los tests del proyecto.
+
+Para el primer criterio, `testing`, biff, fixenv, GoConvey, gogiven y testcase no necesitan nada aparte de los tests. goblin necesita unas 5 líneas para adaptar su objeto `G`, que no tiene `Helper()`, y axiom otras 5 para crear el runner. ginkgo necesita un fichero que lance la suite (11 líneas); gocheck y Testo, registrar la suite y lanzarla desde un test (13); la suite de Testify, 15, y gosuite, 18, porque obliga a escribir cuatro métodos aunque estén vacíos. gherkingen necesita el fichero `.feature` con los escenarios (42 líneas), y godog, además del `.feature`, las funciones de cada paso y el test que los lanza (183 líneas).
+
+Para el segundo criterio mido `go test -count=1` de cada uno con `hyperfine --warmup 3 --runs 30`.
 
 ![Medida de los test runners o frameworks](../imgs/frameworks1.png)
+![Resumen de los test runners o frameworks](../imgs/frameworks2.png)
 
-`testing` es el más rápido, con 234,1 ms ± 16,5 ms. axiom, biff, gherkingen, goblin, GoConvey y fixenv tardan entre 248,0 ms y 265,1 ms, que con la σ es lo mismo que `testing`. gherkingen da lo mismo que `testing` porque lo único que hace es generar el test desde el fichero `.feature`, y ese test usa `testing`. gosuite, Testo y gocheck tardan entre 268 ms y 286 ms. Los más lentos son gogiven, godog, la suite de Testify, ginkgo y testcase, entre 310 ms y 695 ms.
+gherkingen es el más rápido, con 267,4 ms ± 20,7 ms. biff, goblin, `testing`, axiom, fixenv, GoConvey, gosuite, gocheck y Testo tardan entre 268,9 ms y 311,0 ms, y con la σ se solapan con él, así que empatan. gogiven (316,4 ms ± 20,0 ms), godog, la suite de Testify, ginkgo y testcase (742,4 ms ± 19,5 ms) tardan más.
 
 ### Decisión final
 
-axiom, biff, gherkingen, goblin, GoConvey y fixenv tardan lo mismo que `testing` y el resto tarda más, así que cualquiera de los siete sería válido. Usaré `testing`, porque los otros seis no son más rápidos.
+De los diez que empatan en tiempo, `testing`, biff, fixenv y GoConvey no necesitan código aparte de los tests, así que según mis criterios los cuatro son igual de válidos. Usaré `testing`.
 
 ## Herramienta CLI para ejecutar los tests
 
