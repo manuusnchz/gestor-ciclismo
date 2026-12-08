@@ -2,7 +2,7 @@ FROM debian:latest
 
 WORKDIR /app/test
 
-RUN useradd -m manu && mkdir /app/cache && chmod 777 /app/cache
+RUN useradd -m manu && mkdir /app/cache && chmod 777 /app/cache && apt-get update && apt-get install -y --no-install-recommends make
 
 ENV GOCACHE=/app/cache
 
