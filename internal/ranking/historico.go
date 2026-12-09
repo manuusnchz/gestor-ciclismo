@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"fmt"
 	"slices"
+	"strings"
 )
 
 type Historico struct {
@@ -79,9 +80,9 @@ func anotarCelda(corredor *Corredor, temporada int, celda celdaDeCarrera) error 
 		return nil
 	}
 
-	carrera, err := NewCarrera(celda.carrera)
-	if err != nil {
-		return err
+	carrera := strings.TrimSpace(celda.carrera)
+	if carrera == "" {
+		return CarreraSinNombreError{}
 	}
 
 	resultado, err := resultadoDeLaCelda(celda.contenido)
@@ -92,21 +93,22 @@ func anotarCelda(corredor *Corredor, temporada int, celda celdaDeCarrera) error 
 	return corredor.anotar(carrera, temporada, resultado)
 }
 
+type CarreraSinNombreError struct{}
+
+func (e CarreraSinNombreError) Error() string {
+	return "la carrera no tiene nombre"
+}
+
 type Puntuacion struct {
 	corredor Nombre
 	puntos   int
 }
 
-func (h *Historico) PuntuacionesEn(nombreDeLaCarrera string, temporadaEnCurso int) ([]Puntuacion, error) {
-	carrera, err := NewCarrera(nombreDeLaCarrera)
-	if err != nil {
-		return nil, err
-	}
-
+func (h *Historico) PuntuacionesEn(nombreDeLaCarrera string, temporadaEnCurso int) []Puntuacion {
 	var puntuaciones []Puntuacion
 
 	for nombre, corredor := range h.corredores {
-		puntos, laCorrio := corredor.puntosEn(carrera, temporadaEnCurso)
+		puntos, laCorrio := corredor.puntosEn(nombreDeLaCarrera, temporadaEnCurso)
 		if laCorrio {
 			puntuaciones = append(puntuaciones, Puntuacion{corredor: nombre, puntos: puntos})
 		}
@@ -114,7 +116,7 @@ func (h *Historico) PuntuacionesEn(nombreDeLaCarrera string, temporadaEnCurso in
 
 	slices.SortFunc(puntuaciones, deMasAMenosPuntos)
 
-	return puntuaciones, nil
+	return puntuaciones
 }
 
 func deMasAMenosPuntos(a, b Puntuacion) int {
