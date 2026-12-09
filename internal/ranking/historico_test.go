@@ -38,10 +38,7 @@ func puntuacionesDe(t *testing.T, nombreDeLaCarrera string) []Puntuacion {
 		t.Fatalf("NewHistorico() error: %v", err)
 	}
 
-	puntuaciones, err := historico.PuntuacionesEn(nombreDeLaCarrera, temporadaEnCurso)
-	if err != nil {
-		t.Fatalf("PuntuacionesEn(%q) error: %v", nombreDeLaCarrera, err)
-	}
+	puntuaciones := historico.PuntuacionesEn(nombreDeLaCarrera, temporadaEnCurso)
 
 	return puntuaciones
 
@@ -139,10 +136,7 @@ func TestSancionado(t *testing.T) {
 		t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
 	}
 
-	puntuaciones, err := historico.PuntuacionesEn(laNocturna, temporadaEnCurso)
-	if err != nil {
-		t.Fatalf("PuntuacionesEn(%q) error: %v", laNocturna, err)
-	}
+	puntuaciones := historico.PuntuacionesEn(laNocturna, temporadaEnCurso)
 
 	i := slices.IndexFunc(puntuaciones, func(p Puntuacion) bool { return p.corredor == nombre })
 	if i == -1 {
@@ -174,7 +168,7 @@ func TestResultadosDistintos(t *testing.T) {
 		t.Fatalf("nombreDelRanking(%q) error: %v", corredor, err)
 	}
 
-	if resultadosDistintos.Corredor != nombre || resultadosDistintos.Carrera.nombre != cidadeDeVigo || resultadosDistintos.Temporada != 2025 {
+	if resultadosDistintos.Corredor != nombre || resultadosDistintos.Carrera != cidadeDeVigo || resultadosDistintos.Temporada != 2025 {
 		t.Errorf("ResultadosDistintosError = %+v, want corredor %q, carrera %q y temporada 2025", resultadosDistintos, corredor, cidadeDeVigo)
 	}
 }
