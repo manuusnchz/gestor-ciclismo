@@ -1,10 +1,10 @@
-FROM alpine:latest
+FROM  bitnami/golang:latest
 
 WORKDIR /app/test
 
-RUN adduser -D manu && mkdir /app/cache && chmod 777 /app/cache && apk add --no-cache make && wget -qO- "https://go.dev/dl/$(wget -qO- 'https://go.dev/VERSION?m=text' | head -n 1).linux-amd64.tar.gz" | tar -C /usr/local -xz
+RUN useradd -m manu && mkdir /app/cache && chmod 777 /app/cache
 
-ENV GOCACHE=/app/cache PATH="/usr/local/go/bin:${PATH}"
+ENV GOCACHE=/app/cache
 
 USER manu
 
