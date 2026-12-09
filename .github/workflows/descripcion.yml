@@ -1,0 +1,19 @@
+name: Publicar el README como descripción en Docker Hub
+
+on:
+  push:
+    paths:
+      - README.md
+      - .github/workflows/descripcion.yml
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: peter-evans/dockerhub-description@v5
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: manuusanchz/gestor-ciclismo
+          enable-url-completion: true
