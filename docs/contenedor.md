@@ -78,7 +78,7 @@ Mido cada imagen con hyperfine, con 3 ejecuciones de calentamiento y 30 medidas,
 - `debian:latest`: 5,785 s ± 0,173 s
 - `golang:latest`: 5,914 s ± 0,328 s
 
-Todas tardan lo mismo: la mayor diferencia, 0,15 s entre `webhippie/golang` y `golang:latest`, es menor que la desviación de `golang:latest`, 0,328 s.
+Todas tardan lo mismo, así que la ejecución no sirve para elegir entre ellas: la mayor diferencia, 0,15 s entre `webhippie/golang` y `golang:latest`, es menor que la desviación de `golang:latest`, 0,328 s.
 
 La parte que pone la imagen es muy pequeña. Arrancar el contenedor sin pasar los tests (`docker run --rm -u 1001 <imagen> true`) tarda entre 0,33 s y 0,35 s según la imagen. Dentro del contenedor, `go test -count=1 ./...` tarda 5,30 s con la caché vacía y 0,28 s si se lanza otra vez con la caché ya llena, así que casi todo el tiempo es compilar:
 
