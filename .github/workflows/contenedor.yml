@@ -1,6 +1,7 @@
 name: Publicar la imagen del contenedor de pruebas
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - Dockerfile
