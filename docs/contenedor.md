@@ -18,13 +18,17 @@ Tener Go y make dentro de la imagen no es un criterio, porque se pueden instalar
 
 ## Criterio de elección
 
-La imagen se construye una vez y se usa cada vez que se pasan los tests, así que lo que importa es lo que tarda en pasarlos.
+La imagen se usa en máquinas que no la tienen, como la del profesor o GitHub Actions, así que para pasar los tests primero hay que descargarla y después ejecutarla. Lo que importa es lo que tardan las dos cosas.
 
-Para cada imagen que pase el criterio de aceptación construyo la imagen con todo lo necesario y mido con hyperfine lo que tarda en pasar los tests con:
+Para cada imagen que pase el criterio de aceptación construyo la imagen con todo lo necesario y mido:
 
-    docker run -u 1001 -t -v `pwd`:/app/test <imagen>
+- La ejecución: lo que tarda en pasar los tests, con hyperfine y la orden:
 
-Elijo la que tarde menos de media. Si la diferencia entre varias es menor que su desviación, las considero iguales.
+      docker run -u 1001 -t -v `pwd`:/app/test <imagen>
+
+- La descarga: lo que hay que descargar de la imagen construida, que saco de la columna `CONTENT SIZE` de `docker images`.
+
+Las dos medidas no se pueden sumar, porque lo que se tarda en descargar depende de la red de cada máquina. Por eso elijo primero por la ejecución, y si la diferencia entre varias es menor que su desviación, las considero iguales y elijo entre ellas la que menos haya que descargar.
 
 ## Candidatas
 
@@ -82,7 +86,7 @@ Todas tardan lo mismo: la mayor diferencia, 0,15 s entre `webhippie/golang` y `g
 
 ## Elección
 
-Como el tiempo no distingue entre ellas, desempato por el tamaño de la imagen construida, que es lo que hay que descargar cada vez que se usa en una máquina que no la tiene. Lo saco de la columna `CONTENT SIZE` de `docker images`:
+Como la ejecución no distingue entre ellas, elijo por la descarga. La saco de la columna `CONTENT SIZE` de `docker images`:
 
 ![Tamaño de cada imagen](../imgs/contenedor2.png)
 
