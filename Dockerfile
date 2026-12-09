@@ -1,4 +1,4 @@
-FROM  bitnami/golang:latest
+FROM  webhippie/golang:latest
 
 WORKDIR /app/test
 
