@@ -52,3 +52,15 @@ Me quedo con las que tienen etiqueta `latest` actualizada después de que salier
 - `alpinelinux/golang:latest`
 - `webhippie/golang:latest`
 
+## Pruebas
+
+Para cada candidata he adaptado el mismo `Dockerfile` hasta que pasan los tests con la orden con la que lo lanza el profesor:
+
+- `golang:latest` ([e91b703](https://github.com/manuusnchz/gestor-ciclismo/commit/e91b703))
+- `golang:alpine` ([0b7e4ee](https://github.com/manuusnchz/gestor-ciclismo/commit/0b7e4ee))
+- `debian:latest` ([2059d03](https://github.com/manuusnchz/gestor-ciclismo/commit/2059d03))
+- `alpine:latest` ([95a1276](https://github.com/manuusnchz/gestor-ciclismo/commit/95a1276))
+- `bitnami/golang:latest` ([ce55968](https://github.com/manuusnchz/gestor-ciclismo/commit/ce55968))
+- `webhippie/golang:latest` ([ff6bcd2](https://github.com/manuusnchz/gestor-ciclismo/commit/ff6bcd2))
+
+`alpinelinux/golang:latest` no pasa el criterio de aceptación: trae Go 1.27.4 y no la última versión estable, que es la 1.27.5.
