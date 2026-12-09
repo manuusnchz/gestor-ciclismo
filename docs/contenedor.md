@@ -64,3 +64,33 @@ Para cada candidata he adaptado el mismo `Dockerfile` hasta que pasan los tests 
 - `webhippie/golang:latest` ([ff6bcd2](https://github.com/manuusnchz/gestor-ciclismo/commit/ff6bcd2))
 
 `alpinelinux/golang:latest` no pasa el criterio de aceptación: trae Go 1.27.4 y no la última versión estable, que es la 1.27.5.
+
+## Mediciones
+
+Mido cada imagen con hyperfine, con 3 ejecuciones de calentamiento y 30 medidas, lanzándola con `docker run --rm -u 1001 -v "$PWD":/app/test:ro`. Quito `-t` porque hyperfine no le da un terminal y añado `--rm` para que no se acumulen los contenedores; los dos cambios son iguales para todas las imágenes.
+
+![Tiempo de pasar los tests con cada imagen](../imgs/contenedor1.png)
+
+- `webhippie/golang:latest`: 5,764 s ± 0,176 s
+- `bitnami/golang:latest`: 5,766 s ± 0,147 s
+- `alpine:latest`: 5,769 s ± 0,147 s
+- `golang:alpine`: 5,780 s ± 0,171 s
+- `debian:latest`: 5,785 s ± 0,173 s
+- `golang:latest`: 5,914 s ± 0,328 s
+
+Todas tardan lo mismo: la mayor diferencia, 0,15 s entre `webhippie/golang` y `golang:latest`, es menor que la desviación de `golang:latest`, 0,328 s.
+
+## Elección
+
+Como el tiempo no distingue entre ellas, desempato por el tamaño de la imagen construida, que es lo que hay que descargar cada vez que se usa en una máquina que no la tiene. Lo saco de la columna `CONTENT SIZE` de `docker images`:
+
+![Tamaño de cada imagen](../imgs/contenedor2.png)
+
+- `alpine:latest`: 75,3 MB
+- `golang:alpine`: 75,6 MB
+- `debian:latest`: 151 MB
+- `bitnami/golang:latest`: 252 MB
+- `webhippie/golang:latest`: 260 MB
+- `golang:latest`: 323 MB
+
+Elijo `alpine:latest`, que es la que menos ocupa.
