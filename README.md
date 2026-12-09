@@ -96,7 +96,7 @@ Para ejecutar los tests:
 
 Los tests también se pueden pasar sin instalar Go ni make, con la imagen del contenedor de pruebas, que se publica en Docker Hub. Desde la raíz del repositorio:
 
-    docker run -u 1001 -t -v `pwd`:/app/test manuusanchz/gestor-ciclismo
+    docker run -t -v `pwd`:/app/test manuusanchz/gestor-ciclismo
 
 La imagen está en `manuusanchz` y no en `manuusnchz` porque ese nombre ya estaba cogido en Docker Hub (ver [`DOCKER_USER`](DOCKER_USER)). Por qué he elegido esta imagen está explicado en [Elección de la imagen base](docs/contenedor.md).
 
