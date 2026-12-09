@@ -8,11 +8,11 @@ type Corredor struct {
 }
 
 type participacion struct {
-	carrera   Carrera
+	carrera   string
 	temporada int
 }
 
-func (c *Corredor) anotar(carrera Carrera, temporada int, resultado Resultado) error {
+func (c *Corredor) anotar(carrera string, temporada int, resultado Resultado) error {
 	clave := participacion{carrera: carrera, temporada: temporada}
 
 	anterior, yaEstaba := c.resultados[clave]
@@ -28,7 +28,7 @@ func (c *Corredor) anotar(carrera Carrera, temporada int, resultado Resultado) e
 
 const temporadasAnteriores = 2
 
-func (c *Corredor) puntosEn(carrera Carrera, temporadaEnCurso int) (int, bool) {
+func (c *Corredor) puntosEn(carrera string, temporadaEnCurso int) (int, bool) {
 	puntos, laCorrio := 0, false
 
 	for temporada := temporadaEnCurso - temporadasAnteriores; temporada <= temporadaEnCurso; temporada++ {
@@ -46,11 +46,11 @@ func (c *Corredor) puntosEn(carrera Carrera, temporadaEnCurso int) (int, bool) {
 
 type ResultadosDistintosError struct {
 	Corredor  Nombre
-	Carrera   Carrera
+	Carrera   string
 	Temporada int
 }
 
 func (e ResultadosDistintosError) Error() string {
 	return fmt.Sprintf("%s, %s tiene dos resultados distintos en %q en %d",
-		e.Corredor.apellidos, e.Corredor.nombre, e.Carrera.nombre, e.Temporada)
+		e.Corredor.apellidos, e.Corredor.nombre, e.Carrera, e.Temporada)
 }
