@@ -4,24 +4,23 @@ import "fmt"
 
 type Corredor struct {
 	nombre     Nombre
-	resultados map[participacion]Resultado
-}
-
-type participacion struct {
-	carrera   string
-	temporada int
+	resultados map[string]map[int]Resultado
 }
 
 func (c *Corredor) anotar(carrera string, temporada int, resultado Resultado) error {
-	clave := participacion{carrera: carrera, temporada: temporada}
+	temporadas, yaLaHabiaCorrido := c.resultados[carrera]
+	if !yaLaHabiaCorrido {
+		temporadas = make(map[int]Resultado)
+		c.resultados[carrera] = temporadas
+	}
 
-	anterior, yaEstaba := c.resultados[clave]
+	anterior, yaEstaba := temporadas[temporada]
 	seContradice := yaEstaba && anterior != resultado
 	if seContradice {
 		return ResultadosDistintosError{Corredor: c.nombre, Carrera: carrera, Temporada: temporada}
 	}
 
-	c.resultados[clave] = resultado
+	temporadas[temporada] = resultado
 
 	return nil
 }
@@ -32,7 +31,7 @@ func (c *Corredor) puntosEn(carrera string, temporadaEnCurso int) (int, bool) {
 	puntos, laCorrio := 0, false
 
 	for temporada := temporadaEnCurso - temporadasAnteriores; temporada <= temporadaEnCurso; temporada++ {
-		resultado, corrio := c.resultados[participacion{carrera: carrera, temporada: temporada}]
+		resultado, corrio := c.resultados[carrera][temporada]
 		if !corrio {
 			continue
 		}
