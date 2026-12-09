@@ -18,17 +18,13 @@ Tener Go y make dentro de la imagen no es un criterio, porque se pueden instalar
 
 ## Criterio de elección
 
-La imagen se usa en máquinas que no la tienen, como la del profesor o GitHub Actions, así que para pasar los tests primero hay que descargarla y después ejecutarla. Lo que importa es lo que tardan las dos cosas.
+La imagen se usa en máquinas que no la tienen, como la del profesor o GitHub Actions, así que para pasar los tests primero hay que descargarla y después ejecutarla.
 
-Para cada imagen que pase el criterio de aceptación construyo la imagen con todo lo necesario y mido:
+La ejecución no depende de la imagen: todas las que pasan el criterio de aceptación tienen la misma versión de Go, y como la caché de Go está vacía cada vez que arranca un contenedor, casi todo lo que tarda `make test` es compilar lo mismo con el mismo compilador. Lo compruebo en [Mediciones](#mediciones), lanzando cada imagen con:
 
-- La ejecución: lo que tarda en pasar los tests, con hyperfine y la orden:
+    docker run -u 1001 -t -v `pwd`:/app/test <imagen>
 
-      docker run -u 1001 -t -v `pwd`:/app/test <imagen>
-
-- La descarga: lo que hay que descargar de la imagen construida, que saco de la columna `CONTENT SIZE` de `docker images`.
-
-Las dos medidas no se pueden sumar, porque lo que se tarda en descargar depende de la red de cada máquina. Por eso elijo primero por la ejecución, y si la diferencia entre varias es menor que su desviación, las considero iguales y elijo entre ellas la que menos haya que descargar.
+Por eso elijo la imagen en la que menos hay que descargar, que saco de la columna `CONTENT SIZE` de `docker images`: es el tamaño comprimido de la imagen, lo que se baja, y no lo que ocupa en disco.
 
 ## Candidatas
 
@@ -83,6 +79,10 @@ Mido cada imagen con hyperfine, con 3 ejecuciones de calentamiento y 30 medidas,
 - `golang:latest`: 5,914 s ± 0,328 s
 
 Todas tardan lo mismo: la mayor diferencia, 0,15 s entre `webhippie/golang` y `golang:latest`, es menor que la desviación de `golang:latest`, 0,328 s.
+
+La parte que pone la imagen es muy pequeña. Arrancar el contenedor sin pasar los tests (`docker run --rm -u 1001 <imagen> true`) tarda entre 0,33 s y 0,35 s según la imagen. Dentro del contenedor, `go test -count=1 ./...` tarda 5,30 s con la caché vacía y 0,28 s si se lanza otra vez con la caché ya llena, así que casi todo el tiempo es compilar:
+
+![Tiempo de arrancar cada imagen y de los tests con la caché vacía y llena](../imgs/contenedor3.png)
 
 ## Elección
 
