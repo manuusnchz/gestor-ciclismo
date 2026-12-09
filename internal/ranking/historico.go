@@ -68,7 +68,7 @@ func (e FilaDelRankingError) Unwrap() error {
 func (h *Historico) corredorLlamado(nombre Nombre) *Corredor {
 	corredor, yaEstaba := h.corredores[nombre]
 	if !yaEstaba {
-		corredor = &Corredor{nombre: nombre, resultados: make(map[participacion]Resultado)}
+		corredor = &Corredor{nombre: nombre, resultados: make(map[string]map[int]Resultado)}
 		h.corredores[nombre] = corredor
 	}
 
