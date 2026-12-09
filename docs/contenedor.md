@@ -67,7 +67,7 @@ Para cada candidata he adaptado el mismo `Dockerfile` hasta que pasan los tests 
 
 ## Mediciones
 
-Mido cada imagen con hyperfine, con 3 ejecuciones de calentamiento y 30 medidas, lanzándola con `docker run --rm -u 1001 -v "$PWD":/app/test:ro`. Quito `-t` porque hyperfine no le da un terminal y añado `--rm` para que no se acumulen los contenedores; los dos cambios son iguales para todas las imágenes.
+Mido cada imagen con hyperfine, con 3 ejecuciones de calentamiento y 30 medidas, lanzándola con `docker run --rm -u 1001 -v "$PWD":/app/test:ro`. Quito `-t` porque hyperfine no le da un terminal y añado `--rm` para que no se acumulen los contenedores; los dos cambios son iguales para todas las imágenes. Las imágenes ya están descargadas, así que esto mide solo la ejecución; lo que hay que descargar lo mido aparte en [Elección](#elección).
 
 ![Tiempo de pasar los tests con cada imagen](../imgs/contenedor1.png)
 
