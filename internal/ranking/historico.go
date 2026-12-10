@@ -89,14 +89,14 @@ func (h *Historico) PuntuacionesEn(nombreDeLaCarrera string, temporadaEnCurso in
 		}
 	}
 
-	slices.SortFunc(puntuaciones, deMasAMenosPuntos)
+	slices.SortFunc(puntuaciones, Puntuacion.deMasAMenosPuntos)
 
 	return puntuaciones
 }
 
-func deMasAMenosPuntos(a, b Puntuacion) int {
+func (p Puntuacion) deMasAMenosPuntos(otra Puntuacion) int {
 	return cmp.Or(
-		cmp.Compare(b.puntos, a.puntos),
-		cmp.Compare(a.corredor, b.corredor),
+		cmp.Compare(otra.puntos, p.puntos),
+		cmp.Compare(p.corredor, otra.corredor),
 	)
 }
