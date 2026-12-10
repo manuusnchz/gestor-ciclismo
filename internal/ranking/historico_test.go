@@ -75,7 +75,7 @@ func TestPuntuacionesEnSumaLaTemporadaEnCursoYLasDosAnteriores(t *testing.T) {
 	}{
 		{caso: "la celda vacía no suma", corredor: "CEPA SERVER, DANIEL", puntos: 240},
 		{caso: "un 0 resta 5", corredor: "DIAZ TOMAS, DARIO", puntos: 45},
-		{caso: "cambia de comunidad y suma como un solo corredor", corredor: "CAMBARERI, BERNARDO GASTON", puntos: 40},
+		{caso: "se reconoce sin la categoría ni la comunidad", corredor: "CAMBARERI, BERNARDO GASTON", puntos: 40},
 	}
 
 	for _, c := range casos {
