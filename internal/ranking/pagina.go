@@ -56,15 +56,15 @@ func celdasDeLaFila(fila string) []celdaDeCarrera {
 	return celdas
 }
 
-func resultadoDeLaCelda(contenido string) (Resultado, error) {
+func puntosDeLaCelda(contenido string) (int, error) {
 	texto := strings.TrimSpace(contenido)
 
 	puntos, err := strconv.Atoi(texto)
 	if err != nil {
-		return Resultado{}, PuntosNoNumericosError{Texto: texto}
+		return 0, PuntosNoNumericosError{Texto: texto}
 	}
 
-	return Resultado{puntos: puntos}, nil
+	return puntos, nil
 }
 
 type PuntosNoNumericosError struct {
