@@ -3,7 +3,7 @@ package ranking
 import "fmt"
 
 type Corredor struct {
-	nombre     Nombre
+	nombre     string
 	resultados map[string]map[int]int
 }
 
@@ -57,12 +57,11 @@ func puntosQueSuma(puntos int) int {
 }
 
 type ResultadosDistintosError struct {
-	Corredor  Nombre
+	Corredor  string
 	Carrera   string
 	Temporada int
 }
 
 func (e ResultadosDistintosError) Error() string {
-	return fmt.Sprintf("%s, %s tiene dos resultados distintos en %q en %d",
-		e.Corredor.apellidos, e.Corredor.nombre, e.Carrera, e.Temporada)
+	return fmt.Sprintf("%s tiene dos resultados distintos en %q en %d", e.Corredor, e.Carrera, e.Temporada)
 }
