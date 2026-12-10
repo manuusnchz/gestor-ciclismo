@@ -3,13 +3,13 @@ package ranking
 type Corredor map[string]map[int]int
 
 func (c Corredor) anotar(carrera string, temporada int, puntos int) {
-	temporadas, yaLaHabiaCorrido := c[carrera]
+	puntosPorTemporada, yaLaHabiaCorrido := c[carrera]
 	if !yaLaHabiaCorrido {
-		temporadas = make(map[int]int)
-		c[carrera] = temporadas
+		puntosPorTemporada = make(map[int]int)
+		c[carrera] = puntosPorTemporada
 	}
 
-	temporadas[temporada] = puntos
+	puntosPorTemporada[temporada] = puntos
 }
 
 const temporadasAnteriores = 2
