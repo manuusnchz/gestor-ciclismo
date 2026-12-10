@@ -40,26 +40,11 @@ func (h *Historico) anotarFila(temporada int, fila filaDeCorredor) error {
 
 	for _, celda := range fila.celdas {
 		if err := anotarCelda(corredor, temporada, celda); err != nil {
-			return FilaDelRankingError{Temporada: temporada, Corredor: fila.corredor, Carrera: celda.carrera, Causa: err}
+			return fmt.Errorf("temporada %d, corredor %q, carrera %q: %w", temporada, fila.corredor, celda.carrera, err)
 		}
 	}
 
 	return nil
-}
-
-type FilaDelRankingError struct {
-	Temporada int
-	Corredor  string
-	Carrera   string
-	Causa     error
-}
-
-func (e FilaDelRankingError) Error() string {
-	return fmt.Sprintf("temporada %d, corredor %q, carrera %q: %v", e.Temporada, e.Corredor, e.Carrera, e.Causa)
-}
-
-func (e FilaDelRankingError) Unwrap() error {
-	return e.Causa
 }
 
 func (h *Historico) corredorLlamado(nombre string) Corredor {
