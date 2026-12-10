@@ -56,12 +56,12 @@ Me quedo con las que tienen etiqueta `latest` actualizada después de que salier
 
 Para cada candidata he adaptado el mismo `Dockerfile` hasta que pasan los tests con la orden con la que lo lanza el profesor:
 
-- `golang:latest` ([e91b703](https://github.com/manuusnchz/gestor-ciclismo/commit/e91b703))
-- `golang:alpine` ([0b7e4ee](https://github.com/manuusnchz/gestor-ciclismo/commit/0b7e4ee))
-- `debian:latest` ([2059d03](https://github.com/manuusnchz/gestor-ciclismo/commit/2059d03))
-- `alpine:latest` ([95a1276](https://github.com/manuusnchz/gestor-ciclismo/commit/95a1276))
-- `bitnami/golang:latest` ([ce55968](https://github.com/manuusnchz/gestor-ciclismo/commit/ce55968))
-- `webhippie/golang:latest` ([ff6bcd2](https://github.com/manuusnchz/gestor-ciclismo/commit/ff6bcd2))
+- `golang:latest` ([7928d62](https://github.com/manuusnchz/gestor-ciclismo/commit/7928d62))
+- `golang:alpine` ([8baf174](https://github.com/manuusnchz/gestor-ciclismo/commit/8baf174))
+- `debian:latest` ([de1960a](https://github.com/manuusnchz/gestor-ciclismo/commit/de1960a))
+- `alpine:latest` ([5da130b](https://github.com/manuusnchz/gestor-ciclismo/commit/5da130b))
+- `bitnami/golang:latest` ([57d741b](https://github.com/manuusnchz/gestor-ciclismo/commit/57d741b))
+- `webhippie/golang:latest` ([50a1992](https://github.com/manuusnchz/gestor-ciclismo/commit/50a1992))
 
 `alpinelinux/golang:latest` no pasa el criterio de aceptación: trae Go 1.27.4 y no la última versión estable, que es la 1.27.5.
 
