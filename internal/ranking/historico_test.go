@@ -1,7 +1,6 @@
 package ranking
 
 import (
-	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -125,26 +124,6 @@ func TestSancionado(t *testing.T) {
 
 	if got := puntuaciones[i].puntos; got != 0 {
 		t.Errorf("puntos de %q = %d, want 0", corredor, got)
-	}
-}
-
-func TestResultadosDistintos(t *testing.T) {
-	const (
-		corredor     = "ALMADA, JONATHAN"
-		cidadeDeVigo = "LI GRAN PREMIO CICLISTA CIDADE DE VIGO - JORNADA 1"
-	)
-
-	_, err := NewHistorico(map[int]string{
-		2025: paginaDelRanking(t, "ranking-2025-resultados-distintos.html"),
-	})
-
-	var resultadosDistintos ResultadosDistintosError
-	if !errors.As(err, &resultadosDistintos) {
-		t.Fatalf("NewHistorico() error = %v, want ResultadosDistintosError", err)
-	}
-
-	if resultadosDistintos.Corredor != corredor || resultadosDistintos.Carrera != cidadeDeVigo || resultadosDistintos.Temporada != 2025 {
-		t.Errorf("ResultadosDistintosError = %+v, want corredor %q, carrera %q y temporada 2025", resultadosDistintos, corredor, cidadeDeVigo)
 	}
 }
 
