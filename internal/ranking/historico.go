@@ -68,7 +68,7 @@ func (e FilaDelRankingError) Unwrap() error {
 func (h *Historico) corredorLlamado(nombre Nombre) *Corredor {
 	corredor, yaEstaba := h.corredores[nombre]
 	if !yaEstaba {
-		corredor = &Corredor{nombre: nombre, resultados: make(map[string]map[int]Resultado)}
+		corredor = &Corredor{nombre: nombre, resultados: make(map[string]map[int]int)}
 		h.corredores[nombre] = corredor
 	}
 
@@ -85,12 +85,12 @@ func anotarCelda(corredor *Corredor, temporada int, celda celdaDeCarrera) error 
 		return CarreraSinNombreError{}
 	}
 
-	resultado, err := resultadoDeLaCelda(celda.contenido)
+	puntos, err := puntosDeLaCelda(celda.contenido)
 	if err != nil {
 		return err
 	}
 
-	return corredor.anotar(carrera, temporada, resultado)
+	return corredor.anotar(carrera, temporada, puntos)
 }
 
 type CarreraSinNombreError struct{}
