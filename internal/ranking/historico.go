@@ -81,9 +81,6 @@ func anotarCelda(corredor *Corredor, temporada int, celda celdaDeCarrera) error 
 	}
 
 	carrera := strings.TrimSpace(celda.carrera)
-	if carrera == "" {
-		return CarreraSinNombreError{}
-	}
 
 	puntos, err := puntosDeLaCelda(celda.contenido)
 	if err != nil {
@@ -91,12 +88,6 @@ func anotarCelda(corredor *Corredor, temporada int, celda celdaDeCarrera) error 
 	}
 
 	return corredor.anotar(carrera, temporada, puntos)
-}
-
-type CarreraSinNombreError struct{}
-
-func (e CarreraSinNombreError) Error() string {
-	return "la carrera no tiene nombre"
 }
 
 type Puntuacion struct {
