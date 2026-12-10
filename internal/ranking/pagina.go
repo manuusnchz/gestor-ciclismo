@@ -1,7 +1,6 @@
 package ranking
 
 import (
-	"fmt"
 	"html"
 	"regexp"
 	"strconv"
@@ -57,20 +56,5 @@ func celdasDeLaFila(fila string) []celdaDeCarrera {
 }
 
 func puntosDeLaCelda(contenido string) (int, error) {
-	texto := strings.TrimSpace(contenido)
-
-	puntos, err := strconv.Atoi(texto)
-	if err != nil {
-		return 0, PuntosNoNumericosError{Texto: texto}
-	}
-
-	return puntos, nil
-}
-
-type PuntosNoNumericosError struct {
-	Texto string
-}
-
-func (e PuntosNoNumericosError) Error() string {
-	return fmt.Sprintf("los puntos no son un número: %q", e.Texto)
+	return strconv.Atoi(strings.TrimSpace(contenido))
 }
