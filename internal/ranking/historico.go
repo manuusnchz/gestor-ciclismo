@@ -34,10 +34,7 @@ func (h *Historico) anotarPagina(temporada int, pagina string) error {
 }
 
 func (h *Historico) anotarFila(temporada int, fila filaDeCorredor) error {
-	nombre, err := nombreDelRanking(fila.corredor)
-	if err != nil {
-		return FilaDelRankingError{Temporada: temporada, Corredor: fila.corredor, Causa: err}
-	}
+	nombre := nombreDelRanking(fila.corredor)
 
 	corredor := h.corredorLlamado(nombre)
 
