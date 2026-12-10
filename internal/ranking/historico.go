@@ -8,11 +8,11 @@ import (
 )
 
 type Historico struct {
-	corredores map[Nombre]*Corredor
+	corredores map[string]*Corredor
 }
 
 func NewHistorico(paginasPorTemporada map[int]string) (Historico, error) {
-	historico := Historico{corredores: make(map[Nombre]*Corredor)}
+	historico := Historico{corredores: make(map[string]*Corredor)}
 
 	for temporada, pagina := range paginasPorTemporada {
 		if err := historico.anotarPagina(temporada, pagina); err != nil {
@@ -65,7 +65,7 @@ func (e FilaDelRankingError) Unwrap() error {
 	return e.Causa
 }
 
-func (h *Historico) corredorLlamado(nombre Nombre) *Corredor {
+func (h *Historico) corredorLlamado(nombre string) *Corredor {
 	corredor, yaEstaba := h.corredores[nombre]
 	if !yaEstaba {
 		corredor = &Corredor{nombre: nombre, resultados: make(map[string]map[int]int)}
@@ -100,7 +100,7 @@ func (e CarreraSinNombreError) Error() string {
 }
 
 type Puntuacion struct {
-	corredor Nombre
+	corredor string
 	puntos   int
 }
 
@@ -122,7 +122,6 @@ func (h *Historico) PuntuacionesEn(nombreDeLaCarrera string, temporadaEnCurso in
 func deMasAMenosPuntos(a, b Puntuacion) int {
 	return cmp.Or(
 		cmp.Compare(b.puntos, a.puntos),
-		cmp.Compare(a.corredor.apellidos, b.corredor.apellidos),
-		cmp.Compare(a.corredor.nombre, b.corredor.nombre),
+		cmp.Compare(a.corredor, b.corredor),
 	)
 }
