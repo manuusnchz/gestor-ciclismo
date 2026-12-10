@@ -1,9 +1,9 @@
-name: Publicar la imagen del contenedor de pruebas
+name: Publicar la imagen del contenedor de pruebas y su descripcion en Docker Hub
 
 on:
   workflow_dispatch:
   push:
-    paths: [Dockerfile, .github/workflows/contenedor.yml, go.mod, go.sum, Makefile]
+    paths: [Dockerfile, .github/workflows/contenedor.yml, go.mod, go.sum, Makefile, README.md]
   schedule:
     - cron: "0 5 * * 1"
 
@@ -19,3 +19,10 @@ jobs:
         with:
           push: true
           tags: manuusanchz/gestor-ciclismo
+      - uses: actions/checkout@v7
+      - uses: peter-evans/dockerhub-description@v5
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: manuusanchz/gestor-ciclismo
+          enable-url-completion: true
