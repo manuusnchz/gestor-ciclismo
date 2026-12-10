@@ -36,10 +36,9 @@ No usar ninguna biblioteca tarda lo mismo que las más rápidas, así que añadi
 
 ### Criterios
 
-1. **Código aparte de los tests**: cuántos ficheros y líneas hay que escribir, además de los propios tests, para que `go test` los ejecute.
-2. **Tiempo de `go test`**: cuánto tarda de media `go test -count=1` con todos los tests del proyecto escritos con cada uno, medido con hyperfine. Si las medidas se solapan con la σ, cuentan como empate.
+1. **Tiempo de `go test`**: cuánto tarda de media `go test -count=1` con todos los tests del proyecto escritos con cada uno, medido con hyperfine. Si las medidas se solapan con la σ, cuentan como empate.
 
-Elegiré el más rápido sesún el criterio 2, el tiempo de go test. En caso de empate, el desempate lo hará el criterio 1, siendo el que menos código a parte de los test tenga el elegido.
+Elegiré el más rápido. Si empatan varios, cualquiera de ellos vale.
 
 ### Opciones
 
@@ -54,9 +53,7 @@ He buscado en la misma sección de awesome-go las que sirven para agrupar los te
 
 Paso los tests del paquete `ranking` (los de `historico_test.go`) a cada framework, en una copia del paquete fuera del repositorio. Las versiones de cada framework las genero con IA, y compruebo que fallan si cambio a propósito la regla del 0, la de los resultados distintos o la de los paréntesis del nombre. gospecify no lo pruebo porque no compila: tiene dos paquetes distintos en el mismo directorio. Todos los demás pueden escribir los tests del proyecto.
 
-Para el primer criterio, `testing`, biff, fixenv, GoConvey, gogiven y testcase no necesitan nada aparte de los tests. goblin necesita unas 5 líneas para adaptar su objeto `G`, que no tiene `Helper()`, y axiom otras 5 para crear el runner. ginkgo necesita un fichero que lance la suite (11 líneas); gocheck y Testo, registrar la suite y lanzarla desde un test (13); la suite de Testify, 15, y gosuite, 18, porque obliga a escribir cuatro métodos aunque estén vacíos. gherkingen necesita el fichero `.feature` con los escenarios (42 líneas), y godog, además del `.feature`, las funciones de cada paso y el test que los lanza (183 líneas).
-
-Para el segundo criterio mido `go test -count=1` de cada uno con `hyperfine --warmup 3 --runs 30`.
+Para el criterio mido `go test -count=1` de cada uno con `hyperfine --warmup 3 --runs 30`.
 
 ![Medida de los test runners o frameworks](../imgs/frameworks1.png)
 ![Resumen de los test runners o frameworks](../imgs/frameworks2.png)
@@ -65,7 +62,7 @@ gherkingen es el más rápido, con 267,4 ms ± 20,7 ms. biff, goblin, `testing`,
 
 ### Decisión final
 
-De los diez que empatan en tiempo, `testing`, biff, fixenv y GoConvey no necesitan código aparte de los tests, así que según mis criterios los cuatro son igual de válidos. Usaré `testing`.
+Los diez empatan en tiempo, así que según el criterio cualquiera de ellos vale. Usaré `testing`.
 
 ## Herramienta CLI para ejecutar los tests
 
