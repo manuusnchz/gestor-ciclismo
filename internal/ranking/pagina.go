@@ -1,7 +1,6 @@
 package ranking
 
 import (
-	"html"
 	"regexp"
 	"strconv"
 	"strings"
@@ -37,7 +36,7 @@ func filasDeLaPagina(pagina string) []filaDeCorredor {
 		}
 
 		filas = append(filas, filaDeCorredor{
-			corredor: html.UnescapeString(corredor[1]),
+			corredor: corredor[1],
 			celdas:   celdasDeLaFila(fila[1]),
 		})
 	}
@@ -49,7 +48,7 @@ func celdasDeLaFila(fila string) []celdaDeCarrera {
 	var celdas []celdaDeCarrera
 
 	for _, celda := range celdaDeUnaCarrera.FindAllStringSubmatch(fila, -1) {
-		celdas = append(celdas, celdaDeCarrera{carrera: html.UnescapeString(celda[1]), contenido: celda[2]})
+		celdas = append(celdas, celdaDeCarrera{carrera: celda[1], contenido: celda[2]})
 	}
 
 	return celdas
