@@ -1,31 +1,10 @@
 package ranking
 
-import "fmt"
+import "strings"
 
-type Nombre struct {
-	nombre    string
-	apellidos string
-}
+func nombreDelRanking(texto string) string {
+	sinParentesis, _, _ := strings.Cut(texto, "(")
+	apellidos, nombre, _ := strings.Cut(sinParentesis, ",")
 
-func NuevoNombre(nombre string, apellidos string) (Nombre, error) {
-	if nombre == "" {
-		return Nombre{}, ErrorNombreInvalido{Motivo: "falta el nombre"}
-	}
-
-	if apellidos == "" {
-		return Nombre{}, ErrorNombreInvalido{Motivo: "faltan los apellidos"}
-	}
-
-	return Nombre{
-		nombre:    nombre,
-		apellidos: apellidos,
-	}, nil
-}
-
-type ErrorNombreInvalido struct {
-	Motivo string
-}
-
-func (e ErrorNombreInvalido) Error() string {
-	return fmt.Sprintf("nombre inválido: %s", e.Motivo)
+	return strings.TrimSpace(apellidos) + ", " + strings.TrimSpace(nombre)
 }
