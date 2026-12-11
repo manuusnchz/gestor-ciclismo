@@ -3,7 +3,7 @@ name: Publicar la imagen del contenedor de pruebas y su descripcion en Docker Hu
 on:
   workflow_dispatch:
   push:
-    paths: [Dockerfile, .github/workflows/contenedor.yml, go.mod, go.sum, Makefile, README.md]
+    paths: [Dockerfile, .github/workflows/contenedor.yml, README.md]
   schedule:
     - cron: "0 5 * * 1"
 
