@@ -60,18 +60,23 @@ Las evidencias y capturas de la configuración del entorno (claves SSH e identid
 * **Objetivo 0**: completado (problema identificado, repositorio configurado).
 * **Objetivo 1**: planificación del proyecto — jornada de usuario, historias de
   usuario y milestones iniciales definidos.
+* **Objetivo 2**: modelo del problema.
+* **Objetivo 3**: gestor de tareas (make) y de dependencias (módulos de Go).
+* **Objetivo 4**: lógica de HU001 con sus tests.
+* **Objetivo 5**: contenedor para pasar los tests, publicado en Docker Hub.
 
 ## Documentación adicional
 
 * [Jornada de usuario](docs/user-journeys.md)
 * [Historias de usuario](docs/historias-de-usuario.md)
 * [Referencia a persona](docs/personas.md)
+* [Elección de la imagen base del contenedor](docs/contenedor.md)
 
 ## Cómo usar el proyecto
 
 Las tareas del proyecto están en el [`Makefile`](Makefile) y se lanzan con make. Por qué he elegido make y los módulos de Go está explicado en [Herramientas de automatización](docs/gestores.md).
 
-Para usarlo hace falta Go 1.27.3 (la versión que fija el `go.mod`) y make.
+Para usarlo hace falta Go 1.27.3 o posterior (la versión mínima que pide el `go.mod`) y make.
 
 Para instalar las dependencias del proyecto:
 
@@ -86,4 +91,12 @@ Esta orden ejecuta `gofmt -e -l .`, que analiza la sintaxis de todos los fichero
 Para ejecutar los tests:
 
     make test
+    
+## Pasar los tests con el contenedor
+
+Los tests también se pueden pasar sin instalar Go ni make, con la imagen del contenedor de pruebas, que se publica en Docker Hub. Desde la raíz del repositorio:
+
+    docker run -t -v `pwd`:/app/test manuusanchz/gestor-ciclismo
+
+La imagen está en `manuusanchz` y no en `manuusnchz` porque ese nombre ya estaba cogido en Docker Hub (ver [`DOCKER_USER`](DOCKER_USER)). Por qué he elegido esta imagen está explicado en [Elección de la imagen base](docs/contenedor.md).
 
