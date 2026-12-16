@@ -1,0 +1,6 @@
+image: Ubuntu
+services:
+  - docker
+build: off
+test_script:
+  - sh: docker run -u 1001 -v "$PWD":/app/test:ro manuusanchz/gestor-ciclismo

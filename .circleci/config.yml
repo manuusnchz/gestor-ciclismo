@@ -1,0 +1,14 @@
+version: 2.1
+
+jobs:
+  test:
+    machine:
+      image: ubuntu-2404:current
+    steps:
+      - checkout
+      - run: docker run -u 1001 -v "$PWD":/app/test:ro manuusanchz/gestor-ciclismo
+
+workflows:
+  medidas:
+    jobs:
+      - test

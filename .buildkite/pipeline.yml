@@ -1,0 +1,3 @@
+steps:
+  - label: "make test"
+    command: docker run -u 1001 -v "$$PWD":/app/test:ro manuusanchz/gestor-ciclismo

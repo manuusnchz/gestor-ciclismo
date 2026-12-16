@@ -1,0 +1,14 @@
+version: v1.0
+name: Medidas CI
+agent:
+  machine:
+    type: f1-standard-2
+    os_image: ubuntu2404
+blocks:
+  - name: Tests
+    task:
+      jobs:
+        - name: make test
+          commands:
+            - checkout
+            - docker run -u 1001 -v "$PWD":/app/test:ro manuusanchz/gestor-ciclismo
