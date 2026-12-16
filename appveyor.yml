@@ -3,4 +3,4 @@ services:
   - docker
 build: off
 test_script:
-  - sh: docker run -u 1001 -v "$PWD":/app/test:ro manuusanchz/gestor-ciclismo
+  - sh: docker run -u 1001 -v "$APPVEYOR_BUILD_FOLDER":/app/test:ro manuusanchz/gestor-ciclismo
