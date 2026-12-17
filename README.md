@@ -76,7 +76,7 @@ Las evidencias y capturas de la configuración del entorno (claves SSH e identid
 
 Las tareas del proyecto están en el [`Makefile`](Makefile) y se lanzan con make. Por qué he elegido make y los módulos de Go está explicado en [Herramientas de automatización](docs/gestores.md).
 
-Para usarlo hace falta Go 1.27.3 o posterior (la versión mínima que pide el `go.mod`) y make.
+Para usarlo hacen falta make y Go, en la versión que indica la línea `go` del [`go.mod`](go.mod) o en una posterior.
 
 Para instalar las dependencias del proyecto:
 
