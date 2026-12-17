@@ -1,0 +1,14 @@
+version: v1.0
+name: Tests con la versión mínima de Go
+agent:
+  machine:
+    type: f1-standard-2
+    os_image: ubuntu2404
+blocks:
+  - name: Tests
+    task:
+      jobs:
+        - name: make test
+          commands:
+            - checkout
+            - docker run -v "$PWD":/app/test:ro -w /app/test golang:$(awk '/^go /{print $2}' go.mod) make test
