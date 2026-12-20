@@ -2,7 +2,7 @@
 
 ## Configuración
 
-Se configuran dos cosas: de dónde se leen las páginas del ranking de cada temporada (#48), que es obligatoria, y el nivel mínimo a partir del cual se escriben los registros, que si no se indica es información.
+Se configura de dónde se leen las páginas del ranking de cada temporada (#48).
 
 Los valores se guardan en un servidor de configuración, así se pueden cambiar sin tocar el código. La dirección de ese servidor se lee de una variable de entorno, porque hay que saberla antes de poder preguntarle nada.
 
@@ -27,13 +27,13 @@ Uso etcd, que es el único que cumple los dos requisitos.
 
 ### Cómo llega a la aplicación
 
-La configuración se lee en un objeto que se inyecta a quien la necesita. Ese objeto pregunta a etcd y, si no responde o no tiene el valor, usa la variable de entorno y deja un aviso en los registros. Si tampoco está ahí, da un error cuando el valor es obligatorio y usa el valor por defecto cuando es opcional.
+La configuración se lee en un objeto que se inyecta a quien la necesita. Ese objeto pregunta a etcd y, si no responde o no tiene el valor, usa la variable de entorno y deja un aviso en los registros. Si tampoco está ahí, da un error.
 
 ## Registro de actividad
 
 La aplicación deja registro de lo que hace al construir el histórico, sobre todo de lo que sale mal (#49).
 
-**Requisito:** la biblioteca tiene niveles y deja elegir el mínimo que se escribe, porque ese nivel es una de las cosas que se configuran.
+**Requisito:** la biblioteca tiene niveles, para distinguir lo que sale mal de lo que va bien.
 
 **Criterio:** el tiempo que tarda en cargarse el histórico con los registros puestos, cuanto menos mejor. Como ese tiempo cambia de una vez a otra, comparo la media más y menos la desviación típica de cada una. Si dos se solapan, las considero igual de rápidas y elijo la que no añada otra dependencia que mantener.
 
