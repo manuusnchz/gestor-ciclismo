@@ -1,0 +1,9 @@
+name: Tests con la versión de desarrollo de Go
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: golang:tip
+    steps:
+      - uses: actions/checkout@v7
+      - run: make test

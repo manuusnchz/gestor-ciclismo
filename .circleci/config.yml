@@ -1,0 +1,14 @@
+version: 2.1
+
+jobs:
+  test:
+    docker:
+      - image: manuusanchz/gestor-ciclismo
+    steps:
+      - checkout
+      - run: make test
+
+workflows:
+  tests:
+    jobs:
+      - test
