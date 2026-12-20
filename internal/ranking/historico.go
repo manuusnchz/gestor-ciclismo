@@ -3,19 +3,22 @@ package ranking
 import (
 	"cmp"
 	"fmt"
+	"log/slog"
 	"slices"
 	"strings"
 )
 
 type Historico struct {
 	corredoresPorNombre map[string]Corredor
+	registro            *slog.Logger
 }
 
-func NewHistorico(paginasPorTemporada map[int]string) (Historico, error) {
-	historico := Historico{corredoresPorNombre: make(map[string]Corredor)}
+func NewHistorico(paginasPorTemporada map[int]string, registro *slog.Logger) (Historico, error) {
+	historico := Historico{corredoresPorNombre: make(map[string]Corredor), registro: registro}
 
 	for temporada, pagina := range paginasPorTemporada {
 		if err := historico.anotarPagina(temporada, pagina); err != nil {
+			registro.Error("no se puede cargar la temporada", "error", err)
 			return Historico{}, err
 		}
 	}
@@ -24,11 +27,15 @@ func NewHistorico(paginasPorTemporada map[int]string) (Historico, error) {
 }
 
 func (h *Historico) anotarPagina(temporada int, pagina string) error {
-	for _, fila := range filasDeLaPagina(pagina) {
+	filas, sinCorredor := filasDeLaPagina(pagina)
+
+	for _, fila := range filas {
 		if err := h.anotarFila(temporada, fila); err != nil {
 			return err
 		}
 	}
+
+	h.registro.Info("temporada cargada", "temporada", temporada, "filas", len(filas), "filas sin corredor", sinCorredor)
 
 	return nil
 }
