@@ -5,3 +5,4 @@ automatizar:
   orden: make
 test: internal/ranking/historico_test.go
 CI: .circleci/config.yml
+configuracion: internal/configuracion/configuracion.go

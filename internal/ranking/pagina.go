@@ -26,12 +26,11 @@ func (c celdaDeCarrera) estaVacia() bool {
 	return strings.TrimSpace(c.contenido) == ""
 }
 
-func filasDeLaPagina(pagina string) []filaDeCorredor {
-	var filas []filaDeCorredor
-
+func filasDeLaPagina(pagina string) (filas []filaDeCorredor, sinCorredor int) {
 	for _, fila := range filaDelRanking.FindAllStringSubmatch(pagina, -1) {
 		corredor := nombreDeLaFila.FindStringSubmatch(fila[1])
 		if corredor == nil {
+			sinCorredor++
 			continue
 		}
 
@@ -41,7 +40,7 @@ func filasDeLaPagina(pagina string) []filaDeCorredor {
 		})
 	}
 
-	return filas
+	return filas, sinCorredor
 }
 
 func celdasDeLaFila(fila string) []celdaDeCarrera {
