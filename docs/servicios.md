@@ -11,7 +11,7 @@ Los valores se guardan en un servidor de configuración, así se pueden cambiar 
 Busco un servidor que guarde pares clave-valor y se consulte por red, porque lo que se configura son valores sueltos con un nombre y la aplicación puede estar en otra máquina. Entre los que hacen eso, elijo uno que cumpla estos dos requisitos:
 
 1. **Tiene una licencia aprobada por la OSI** (https://opensource.org/licenses). El proyecto es software libre y quien lo use tiene que poder montar también el servidor sin restricciones.
-2. **Tiene un cliente para Go que ha publicado alguna versión en el último año,** según pkg.go.dev (https://pkg.go.dev). Go saca dos versiones al año y solo mantiene las dos últimas, así que un cliente más antiguo se publicó antes que todas las que tienen soporte.
+2. **Tiene un cliente para Go que ha publicado alguna versión en el último año,** según pkg.go.dev (https://pkg.go.dev). Go saca dos versiones al año y solo mantiene las dos últimas, así que un cliente que lleva más de un año sin publicar nada es anterior a las dos versiones de Go que tienen soporte.
 
 ### Opciones
 
