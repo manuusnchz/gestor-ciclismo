@@ -1,6 +1,7 @@
 package ranking
 
 import (
+	"log/slog"
 	"os"
 	"path/filepath"
 	"slices"
@@ -32,7 +33,7 @@ func puntuacionesDe(t *testing.T, nombreDeLaCarrera string) []Puntuacion {
 		2024: paginaDelRanking(t, "ranking-2024.html"),
 		2025: paginaDelRanking(t, "ranking-2025.html"),
 		2026: paginaDelRanking(t, "ranking-2026.html"),
-	})
+	}, slog.New(slog.DiscardHandler))
 	if err != nil {
 		t.Fatalf("NewHistorico() error: %v", err)
 	}
@@ -110,7 +111,7 @@ func TestSancionado(t *testing.T) {
 
 	historico, err := NewHistorico(map[int]string{
 		2025: paginaDelRanking(t, "ranking-2025-puntos-negativos.html"),
-	})
+	}, slog.New(slog.DiscardHandler))
 	if err != nil {
 		t.Fatalf("NewHistorico() error: %v", err)
 	}
