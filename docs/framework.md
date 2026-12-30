@@ -25,3 +25,15 @@ Quedan estos cinco, con la fecha de su última versión:
 - Goyave (https://github.com/go-goyave/goyave): octubre de 2026.
 - Fuego (https://github.com/go-fuego/fuego): septiembre de 2026.
 - NotNet (https://github.com/nottechdm/notnet): mayo de 2026.
+
+## Medidas
+
+He escrito con cada uno la misma ruta, un `GET /status` que responde «ok» en JSON, y la he probado con el mismo test. A Fuego le he quitado el registro de peticiones, porque es el único de los cinco que lo trae activado.
+
+- NotNet: 1444 ± 50 ns
+- Huma: 1836 ± 65 ns
+- Goyave: 1854 ± 48 ns
+- Goa: 2394 ± 75 ns
+- Fuego: 6943 ± 445 ns
+
+![Medida de los frameworks](../imgs/framework-api.png)
