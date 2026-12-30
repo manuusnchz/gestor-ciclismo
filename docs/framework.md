@@ -37,3 +37,7 @@ He escrito con cada uno la misma ruta, un `GET /status` que responde «ok» en J
 - Fuego: 6943 ± 445 ns
 
 ![Medida de los frameworks](../imgs/framework-api.png)
+
+## Decisión
+
+Uso NotNet, que es el que menos tarda y no se solapa con ninguno.
