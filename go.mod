@@ -2,7 +2,10 @@ module github.com/manuusnchz/gestor-ciclismo
 
 go 1.26.0
 
-require go.etcd.io/etcd/client/v3 v3.7.5
+require (
+	github.com/nottechdm/notnet v1.0.4
+	go.etcd.io/etcd/client/v3 v3.7.5
+)
 
 require (
 	github.com/coreos/go-semver v0.3.1 // indirect
